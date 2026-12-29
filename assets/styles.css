@@ -782,3 +782,8 @@ mark.regex-hit {
   white-space: nowrap;
   border: 0;
 }
+
+/* Anti-slop: hide unconfigured AdSense placeholder containers until ADSENSE_CONFIG.enabled = true */
+.ad-slot--placeholder {
+  display: none !important;
+}
