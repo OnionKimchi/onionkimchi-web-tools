@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSV ↔ JSON Converter &amp; Excel Formula-Injection Sanitizer — OnionKimchi Labs</title>
+  <meta name="description" content="Free 100% client-side RFC 4180 CSV to JSON and JSON to CSV converter with automatic delimiter detection, UTF-8 BOM for Excel, and OWASP formula-injection sanitization." />
+  <link rel="canonical" href="https://tools.onionkimchilabs.com/tools/csv-json.html" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="stylesheet" href="../assets/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/favicon.svg" alt="OnionKimchi Labs logo" />
+        <span>OnionKimchi Labs</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../index.html">All Tools</a>
+        <a href="csv-json.html" aria-current="page">CSV ↔ JSON</a>
+        <a href="json-workbench.html">JSON Diff</a>
+        <a href="jwt-crypto.html">JWT &amp; Hash</a>
+        <a href="cron-explainer.html">Cron</a>
+        <a href="image-optimizer.html">Images</a>
+        <a href="regex-uuid.html">Regex &amp; UUID</a>
+      </nav>
+      <div class="header-actions">
+        <span class="privacy-pill">100% Client-Side</span>
+        <button type="button" class="btn btn--sm" data-theme-toggle>☾ Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-eyebrow">
+        <span class="privacy-pill">Your files never leave your browser</span>
+        <span class="badge">RFC 4180 + OWASP Safe</span>
+      </div>
+      <h1>CSV ↔ JSON Converter &amp; Excel Formula-Injection Sanitizer</h1>
+      <p>
+        Convert between CSV and JSON with full RFC 4180 quote/newline handling, auto-detected delimiters
+        (comma, semicolon, tab, pipe), optional UTF-8 BOM for Microsoft Excel, and automatic neutralization
+        of dangerous spreadsheet formula triggers (<code>=</code>, <code>+</code>, <code>-</code>, <code>@</code>).
+      </p>
+    </section>
+
+    <!-- AdSense slot placeholder -->
+    <aside class="ad-slot ad-slot--placeholder" data-ad-slot="topBanner" aria-label="Advertisement">
+      <div class="ad-slot-label">Advertisement</div>
+      <div>Reserved responsive banner slot</div>
+    </aside>
+
+    <section class="panel" aria-label="CSV and JSON Converter Workspace">
+      <div class="controls-row">
+        <div>
+          <label for="csv-mode">Mode</label>
+          <select id="csv-mode">
+            <option value="csv-to-json">CSV → JSON</option>
+            <option value="json-to-csv">JSON → Safe Excel CSV</option>
+            <option value="sanitize-csv">CSV → Sanitized Excel CSV</option>
+          </select>
+        </div>
+        <div>
+          <label for="csv-delimiter">Delimiter</label>
+          <select id="csv-delimiter">
+            <option value="auto">Auto-detect (, ; Tab |)</option>
+            <option value=",">Comma (,)</option>
+            <option value=";">Semicolon (;)</option>
+            <option value="tab">Tab (\t)</option>
+            <option value="|">Pipe (|)</option>
+          </select>
+        </div>
+        <div>
+          <label for="csv-file">Load Local File</label>
+          <input id="csv-file" type="file" accept=".csv,.tsv,.txt,.json" />
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <label class="field-inline">
+          <input id="csv-sanitize" type="checkbox" checked />
+          Neutralize Excel formulas (<code>= + - @</code>)
+        </label>
+        <label class="field-inline">
+          <input id="csv-bom" type="checkbox" checked />
+          Include UTF-8 BOM (Excel Korean/UTF-8 fix)
+        </label>
+        <label class="field-inline">
+          <input id="csv-has-header" type="checkbox" checked />
+          First row is header
+        </label>
+        <label class="field-inline">
+          <input id="csv-allow-neg" type="checkbox" />
+          Allow plain negative numbers (e.g. <code>-42.5</code>)
+        </label>
+      </div>
+
+      <div class="controls-row">
+        <button id="btn-convert" type="button" class="btn btn--primary">Convert / Sanitize</button>
+        <button id="btn-sample" type="button" class="btn">Load Sample</button>
+        <button id="btn-copy" type="button" class="btn">Copy Output</button>
+        <button id="btn-download" type="button" class="btn">Download Output</button>
+        <button id="btn-clear" type="button" class="btn btn--ghost">Clear</button>
+      </div>
+
+      <div id="csv-status" class="status-box" role="status">Ready.</div>
+
+      <div class="split-grid">
+        <div class="field">
+          <label for="csv-input">Input (CSV or JSON)</label>
+          <textarea id="csv-input" class="mono" spellcheck="false" placeholder="Paste CSV or JSON here..."></textarea>
+        </div>
+        <div class="field">
+          <label for="csv-output">Output</label>
+          <textarea id="csv-output" class="mono" spellcheck="false" readonly placeholder="Converted result appears here..."></textarea>
+        </div>
+      </div>
+
+      <div id="csv-audit-panel" hidden>
+        <h3>Sanitized Formula-Injection Cells Audit</h3>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Row</th>
+              <th>Column</th>
+              <th>Original Cell</th>
+              <th>Neutralized Cell</th>
+            </tr>
+          </thead>
+          <tbody id="csv-audit-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="guide-section">
+      <h2>Practical Guide: RFC 4180, UTF-8 BOM, and CSV Formula Injection</h2>
+      <p>
+        Working with CSV exports in real-world finance, HR, and SaaS dashboards frequently runs into three notorious
+        bugs: broken multi-line quoted cells, garbled non-ASCII characters (such as Korean, Japanese, or accented
+        European names) when double-clicked in Microsoft Excel, and CSV Formula Injection (also known as DDE
+        injection). This utility solves all three locally inside your browser.
+      </p>
+
+      <h3>What Is CSV Formula Injection (OWASP)?</h3>
+      <p>
+        When untrusted user input is exported directly into a CSV file and opened in Excel, LibreOffice Calc, or
+        Google Sheets, any cell starting with <code>=</code>, <code>+</code>, <code>-</code>, <code>@</code>, a tab,
+        or a carriage return can be evaluated as an executable spreadsheet formula (for example,
+        <code>=HYPERLINK(...)</code> or legacy DDE payloads). Following OWASP recommendations, enabling formula
+        neutralization prefixes a single apostrophe (<code>'</code>) so spreadsheet apps treat the value strictly as
+        literal text.
+      </p>
+
+      <h3>Why Add a UTF-8 BOM for Excel?</h3>
+      <p>
+        Standard UTF-8 CSV files without a Byte Order Mark (<code>0xEF 0xBB 0xBF</code>) are often misinterpreted by
+        Windows Excel as legacy Windows-1252 or EUC-KR encoding, turning international text into mojibake. Checking
+        <strong>Include UTF-8 BOM</strong> prepends the <code>\uFEFF</code> marker on export so Excel automatically
+        opens the file in clean UTF-8 while automatically stripping any existing BOM during parsing.
+      </p>
+
+      <h3>Frequently Asked Questions</h3>
+      <div class="faq-list">
+        <details>
+          <summary>Does this converter handle commas and line breaks inside quoted CSV cells?</summary>
+          <p>Yes. The parser implements an RFC 4180 state machine that properly preserves commas, semicolons, line breaks, and escaped double quotes (<code>""</code>) inside quoted fields.</p>
+        </details>
+        <details>
+          <summary>What happens when JSON objects have nested arrays or nested objects?</summary>
+          <p>During JSON-to-CSV export, the union of all object keys becomes the CSV header row, and nested objects or arrays are serialized cleanly as valid JSON strings inside properly quoted CSV cells.</p>
+        </details>
+        <details>
+          <summary>Is it safe to sanitize confidential payroll or customer exports here?</summary>
+          <p>Yes. Your file is read via the browser's local File API and processed strictly in memory—nothing is ever transmitted over the network.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- AdSense slot placeholder -->
+    <aside class="ad-slot ad-slot--placeholder" data-ad-slot="bottomBanner" aria-label="Advertisement">
+      <div class="ad-slot-label">Advertisement</div>
+      <div>Reserved bottom display unit</div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; 2026 OnionKimchi Labs. 100% Client-Side Web Utilities.</div>
+      <div class="footer-links">
+        <a href="../about.html">About</a>
+        <a href="../privacy.html">Privacy Policy</a>
+        <a href="../terms.html">Terms of Service</a>
+        <a href="../contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="../src/pages/csvJsonPage.js"></script>
+</body>
+</html>

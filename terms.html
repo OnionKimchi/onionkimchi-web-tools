@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms of Service — OnionKimchi Labs Web Tools Hub</title>
+  <meta name="description" content="Terms of Service for OnionKimchi Labs Zero-Server Web Tools Hub." />
+  <link rel="canonical" href="https://tools.onionkimchilabs.com/terms.html" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/favicon.svg" alt="OnionKimchi Labs logo" />
+        <span>OnionKimchi Labs</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">All Tools</a>
+        <a href="tools/csv-json.html">CSV ↔ JSON</a>
+        <a href="tools/json-workbench.html">JSON Diff</a>
+        <a href="tools/jwt-crypto.html">JWT &amp; Hash</a>
+        <a href="tools/cron-explainer.html">Cron</a>
+        <a href="tools/image-optimizer.html">Images</a>
+        <a href="tools/regex-uuid.html">Regex &amp; UUID</a>
+      </nav>
+      <div class="header-actions">
+        <span class="privacy-pill">100% Client-Side</span>
+        <button type="button" class="btn btn--sm" data-theme-toggle>☾ Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="guide-section" style="margin-top: 0;">
+      <h1>Terms of Service</h1>
+      <p><strong>Last Updated:</strong> January 1, 2026</p>
+
+      <h2>1. Acceptance of Terms</h2>
+      <p>
+        By accessing or using OnionKimchi Labs Web Tools Hub ("the Service"), you agree to these Terms of Service.
+        If you do not agree with these terms, please discontinue use of the Service.
+      </p>
+
+      <h2>2. Permitted Use</h2>
+      <p>
+        You may use these browser-based utilities free of charge for personal, educational, and commercial workflows.
+        Because all computation occurs locally in your browser, you retain full ownership and responsibility for any
+        files, code, spreadsheets, or images you process.
+      </p>
+
+      <h2>3. No Warranty &amp; Verification Responsibility</h2>
+      <p>
+        The Service is provided on an <strong>"AS IS" and "AS AVAILABLE"</strong> basis without warranties of any kind,
+        either express or implied. While our utilities are backed by automated test suites and follow standards such
+        as RFC 4180, RFC 7519, and OWASP guidance, you are responsible for verifying critical outputs (such as
+        financial CSV exports, production cron schedules, or cryptographic hashes) before deploying them in
+        mission-critical systems.
+      </p>
+
+      <h2>4. Limitation of Liability</h2>
+      <p>
+        To the maximum extent permitted by law, OnionKimchi Labs shall not be liable for any indirect, incidental,
+        consequential, or special damages arising from your use of, or inability to use, the Service.
+      </p>
+
+      <h2>5. Intellectual Property</h2>
+      <p>
+        The design, branding, documentation, and original editorial guides on this site are owned by OnionKimchi Labs.
+        Outputs generated from your own inputs belong exclusively to you.
+      </p>
+
+      <h2>6. Changes to Terms</h2>
+      <p>
+        We may update these Terms from time to time as new tools are added. Continued use of the Service after changes
+        are published constitutes acceptance of the revised Terms.
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; 2026 OnionKimchi Labs. 100% Client-Side Web Utilities.</div>
+      <div class="footer-links">
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { initCommonPage } from './src/ui.js';
+    initCommonPage();
+  </script>
+</body>
+</html>

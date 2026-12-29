@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cron Expression Explainer &amp; Next-10-Runs Simulator — OnionKimchi Labs</title>
+  <meta name="description" content="Translate 5-field cron expressions and @aliases into plain English and preview the next 10 execution dates across UTC, Asia/Seoul, America/New_York, and any IANA timezone." />
+  <link rel="canonical" href="https://tools.onionkimchilabs.com/tools/cron-explainer.html" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="stylesheet" href="../assets/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/favicon.svg" alt="OnionKimchi Labs logo" />
+        <span>OnionKimchi Labs</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../index.html">All Tools</a>
+        <a href="csv-json.html">CSV ↔ JSON</a>
+        <a href="json-workbench.html">JSON Diff</a>
+        <a href="jwt-crypto.html">JWT &amp; Hash</a>
+        <a href="cron-explainer.html" aria-current="page">Cron</a>
+        <a href="image-optimizer.html">Images</a>
+        <a href="regex-uuid.html">Regex &amp; UUID</a>
+      </nav>
+      <div class="header-actions">
+        <span class="privacy-pill">100% Client-Side</span>
+        <button type="button" class="btn btn--sm" data-theme-toggle>☾ Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-eyebrow">
+        <span class="privacy-pill">Runs 100% locally in your browser</span>
+        <span class="badge">IANA Timezone Simulator</span>
+      </div>
+      <h1>Cron Expression Human Explainer &amp; Next-10-Runs Simulator</h1>
+      <p>
+        Verify Linux crontab, GitHub Actions, Kubernetes CronJob, and Cloudflare Workers schedules before deploying.
+        Supports standard 5-field expressions, named months/weekdays, and <code>@daily</code>/<code>@hourly</code> aliases.
+      </p>
+    </section>
+
+    <!-- AdSense slot placeholder -->
+    <aside class="ad-slot ad-slot--placeholder" data-ad-slot="topBanner" aria-label="Advertisement">
+      <div class="ad-slot-label">Advertisement</div>
+      <div>Reserved responsive banner slot</div>
+    </aside>
+
+    <section class="panel">
+      <div class="split-grid">
+        <div class="field">
+          <label for="cron-expression">Cron Expression (min hour dom month dow)</label>
+          <input id="cron-expression" class="mono" type="text" placeholder="30 8 * * 1-5" />
+        </div>
+        <div class="field">
+          <label for="cron-timezone">Simulation Timezone (IANA)</label>
+          <select id="cron-timezone"></select>
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <button id="btn-cron-eval" type="button" class="btn btn--primary">Explain &amp; Simulate</button>
+        <button id="btn-cron-copy" type="button" class="btn">Copy Expression</button>
+      </div>
+
+      <div class="field">
+        <label>Quick Presets</label>
+        <div id="cron-presets" class="controls-row"></div>
+      </div>
+
+      <div id="cron-summary" class="status-box" role="status">Enter a cron expression above.</div>
+
+      <div class="split-grid">
+        <div>
+          <h3>Field Breakdown</h3>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Field</th>
+                <th>Token</th>
+                <th>Meaning</th>
+              </tr>
+            </thead>
+            <tbody id="cron-fields-body"></tbody>
+          </table>
+        </div>
+        <div>
+          <h3>Next 10 Scheduled Runs</h3>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Local Time (Selected TZ)</th>
+                <th>UTC ISO-8601</th>
+              </tr>
+            </thead>
+            <tbody id="cron-runs-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-section">
+      <h2>Cron Syntax Reference &amp; Subtle Production Pitfalls</h2>
+      <p>
+        A classic 5-field Vixie cron expression defines <code>minute (0-59)</code>, <code>hour (0-23)</code>,
+        <code>day of month (1-31)</code>, <code>month (1-12 or JAN-DEC)</code>, and
+        <code>day of week (0-7 or SUN-SAT, where both 0 and 7 mean Sunday)</code>.
+      </p>
+
+      <h3>Watch Out for Day-of-Month + Day-of-Week "OR" Semantics</h3>
+      <p>
+        A frequent surprise in Unix cron: when <strong>both</strong> Day-of-Month and Day-of-Week are restricted
+        (neither is <code>*</code>), standard cron triggers when <em>either</em> condition matches (logical OR), not
+        only when both match. For example, <code>0 9 13 * 5</code> runs on the 13th of every month <strong>and</strong>
+        every Friday—not exclusively on Friday the 13th.
+      </p>
+
+      <h3>Frequently Asked Questions</h3>
+      <div class="faq-list">
+        <details>
+          <summary>Are GitHub Actions and Cloudflare Workers cron schedules in UTC?</summary>
+          <p>Yes. Both GitHub Actions and Cloudflare Workers evaluate cron expressions strictly in UTC. Use our timezone selector to verify what UTC schedule corresponds to your local business hours.</p>
+        </details>
+        <details>
+          <summary>Does the simulator account for Daylight Saving Time (DST)?</summary>
+          <p>Yes. By using the browser's native <code>Intl.DateTimeFormat</code> IANA timezone database, local clock offsets automatically reflect regional DST shifts.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- AdSense slot placeholder -->
+    <aside class="ad-slot ad-slot--placeholder" data-ad-slot="bottomBanner" aria-label="Advertisement">
+      <div class="ad-slot-label">Advertisement</div>
+      <div>Reserved bottom display unit</div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; 2026 OnionKimchi Labs. 100% Client-Side Web Utilities.</div>
+      <div class="footer-links">
+        <a href="../about.html">About</a>
+        <a href="../privacy.html">Privacy Policy</a>
+        <a href="../terms.html">Terms of Service</a>
+        <a href="../contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="../src/pages/cronExplainerPage.js"></script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Regex Tester, Bulk UUID v4 &amp; Secure Password Generator — OnionKimchi Labs</title>
+  <meta name="description" content="Test JavaScript regular expressions live with capture groups and flag explanations, and generate bulk RFC 4122 UUID v4s and cryptographically secure passwords locally." />
+  <link rel="canonical" href="https://tools.onionkimchilabs.com/tools/regex-uuid.html" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="stylesheet" href="../assets/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/favicon.svg" alt="OnionKimchi Labs logo" />
+        <span>OnionKimchi Labs</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../index.html">All Tools</a>
+        <a href="csv-json.html">CSV ↔ JSON</a>
+        <a href="json-workbench.html">JSON Diff</a>
+        <a href="jwt-crypto.html">JWT &amp; Hash</a>
+        <a href="cron-explainer.html">Cron</a>
+        <a href="image-optimizer.html">Images</a>
+        <a href="regex-uuid.html" aria-current="page">Regex &amp; UUID</a>
+      </nav>
+      <div class="header-actions">
+        <span class="privacy-pill">100% Client-Side</span>
+        <button type="button" class="btn btn--sm" data-theme-toggle>☾ Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-eyebrow">
+        <span class="privacy-pill">Generated locally via CSPRNG</span>
+        <span class="badge">Regex + UUID v4 + Passwords</span>
+      </div>
+      <h1>Live Regex Tester, Bulk UUID v4 &amp; Secure Password Generator</h1>
+      <p>
+        Debug JavaScript regular expressions with real-time match highlighting, numbered/named capture groups, and flag
+        explanations—or generate bulk RFC 4122 UUID v4 identifiers and high-entropy passwords via
+        <code>crypto.getRandomValues()</code>.
+      </p>
+    </section>
+
+    <!-- AdSense slot placeholder -->
+    <aside class="ad-slot ad-slot--placeholder" data-ad-slot="topBanner" aria-label="Advertisement">
+      <div class="ad-slot-label">Advertisement</div>
+      <div>Reserved responsive banner slot</div>
+    </aside>
+
+    <section class="panel">
+      <div class="tab-bar" role="tablist">
+        <button type="button" class="btn is-active" data-tab-target="tab-regex">Live Regex Tester</button>
+        <button type="button" class="btn" data-tab-target="tab-uuid">Bulk UUID v4</button>
+        <button type="button" class="btn" data-tab-target="tab-password">Secure Passwords</button>
+      </div>
+
+      <!-- Regex Panel -->
+      <div id="tab-regex" class="tab-panel">
+        <div class="split-grid">
+          <div class="field">
+            <label for="rx-pattern">Regular Expression Pattern</label>
+            <input id="rx-pattern" class="mono" type="text" placeholder="(?<user>[\w.+-]+)@(?<domain>[\w.-]+)" />
+          </div>
+          <div class="field">
+            <label for="rx-flags">Flags (g, i, m, s, u, d, y)</label>
+            <input id="rx-flags" class="mono" type="text" value="gi" />
+          </div>
+        </div>
+
+        <div id="rx-flags-explain" class="controls-row"></div>
+        <div id="rx-status" class="status-box" role="status">Type a pattern to test live.</div>
+
+        <div class="split-grid">
+          <div class="field">
+            <label for="rx-text">Test String</label>
+            <textarea id="rx-text" class="mono compact" spellcheck="false"></textarea>
+          </div>
+          <div class="field">
+            <label>Highlighted Matches</label>
+            <pre id="rx-highlight" class="code-block" style="min-height: 110px;"></pre>
+          </div>
+        </div>
+
+        <h3>Matches &amp; Capture Groups</h3>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Range</th>
+              <th>Full Match</th>
+              <th>Capture Groups</th>
+            </tr>
+          </thead>
+          <tbody id="rx-matches-body"></tbody>
+        </table>
+      </div>
+
+      <!-- UUID Panel -->
+      <div id="tab-uuid" class="tab-panel" hidden>
+        <div class="controls-row">
+          <div>
+            <label for="uuid-count">Count (1–1000)</label>
+            <input id="uuid-count" type="number" min="1" max="1000" value="10" style="width: 120px;" />
+          </div>
+          <div>
+            <label for="uuid-format">Format</label>
+            <select id="uuid-format">
+              <option value="plain">Standard (xxxxxxxx-xxxx-...)</option>
+              <option value="braces">Braces ({...})</option>
+              <option value="urn">URN (urn:uuid:...)</option>
+            </select>
+          </div>
+          <label class="field-inline">
+            <input id="uuid-upper" type="checkbox" />
+            Uppercase
+          </label>
+          <label class="field-inline">
+            <input id="uuid-hyphens" type="checkbox" checked />
+            Include hyphens
+          </label>
+          <button id="btn-uuid-gen" type="button" class="btn btn--primary">Generate UUIDs</button>
+          <button id="btn-uuid-copy" type="button" class="btn">Copy All</button>
+        </div>
+        <div class="field">
+          <label for="uuid-output">Generated UUID v4 List</label>
+          <textarea id="uuid-output" class="mono" readonly></textarea>
+        </div>
+      </div>
+
+      <!-- Password Panel -->
+      <div id="tab-password" class="tab-panel" hidden>
+        <div class="controls-row">
+          <div>
+            <label for="pw-count">Count (1–100)</label>
+            <input id="pw-count" type="number" min="1" max="100" value="5" style="width: 110px;" />
+          </div>
+          <div>
+            <label for="pw-length">Length (6–128)</label>
+            <input id="pw-length" type="number" min="6" max="128" value="20" style="width: 110px;" />
+          </div>
+          <button id="btn-pw-gen" type="button" class="btn btn--primary">Generate Passwords</button>
+          <button id="btn-pw-copy" type="button" class="btn">Copy All</button>
+        </div>
+        <div class="controls-row">
+          <label class="field-inline"><input id="pw-upper" type="checkbox" checked /> Uppercase (A–Z)</label>
+          <label class="field-inline"><input id="pw-lower" type="checkbox" checked /> Lowercase (a–z)</label>
+          <label class="field-inline"><input id="pw-nums" type="checkbox" checked /> Numbers (0–9)</label>
+          <label class="field-inline"><input id="pw-syms" type="checkbox" checked /> Symbols (!@#$...)</label>
+          <label class="field-inline"><input id="pw-no-ambig" type="checkbox" /> Exclude ambiguous (0, O, 1, l, I)</label>
+        </div>
+        <div id="pw-status" class="status-box" role="status">Click Generate to create CSPRNG passwords.</div>
+        <div class="field">
+          <label for="pw-output">Generated Passwords</label>
+          <textarea id="pw-output" class="mono compact" readonly></textarea>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-section">
+      <h2>Technical Reference: RegExp Flags, UUID v4 Entropy &amp; CSPRNG Passwords</h2>
+      <p>
+        Regular expressions are indispensable for log parsing, form validation, and text refactoring, while UUID v4 and
+        cryptographically secure passwords are core building blocks for database primary keys, API tokens, and user
+        credentials.
+      </p>
+
+      <h3>Why CSPRNG Matters Over Math.random()</h3>
+      <p>
+        JavaScript's <code>Math.random()</code> is a fast pseudo-random number generator (PRNG) intended for animations
+        and simulations—not security. Our UUID v4 and password generators rely strictly on the browser's
+        Cryptographically Secure Pseudo-Random Number Generator (<code>crypto.randomUUID()</code> and
+        <code>crypto.getRandomValues()</code>) with unbiased rejection sampling to eliminate modulo bias.
+      </p>
+
+      <h3>Frequently Asked Questions</h3>
+      <div class="faq-list">
+        <details>
+          <summary>How unique is an RFC 4122 UUID v4?</summary>
+          <p>Each UUID v4 contains 122 random bits. You would need to generate over 2.7 quintillion UUIDs before reaching a 50% probability of a single collision.</p>
+        </details>
+        <details>
+          <summary>How many bits of entropy make a strong password?</summary>
+          <p>For general accounts, 65–80+ bits of entropy is considered strong. A 20-character password drawn uniformly from uppercase, lowercase, digits, and symbols provides ~128+ bits of entropy.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- AdSense slot placeholder -->
+    <aside class="ad-slot ad-slot--placeholder" data-ad-slot="bottomBanner" aria-label="Advertisement">
+      <div class="ad-slot-label">Advertisement</div>
+      <div>Reserved bottom display unit</div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; 2026 OnionKimchi Labs. 100% Client-Side Web Utilities.</div>
+      <div class="footer-links">
+        <a href="../about.html">About</a>
+        <a href="../privacy.html">Privacy Policy</a>
+        <a href="../terms.html">Terms of Service</a>
+        <a href="../contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="../src/pages/regexUuidPage.js"></script>
+</body>
+</html>

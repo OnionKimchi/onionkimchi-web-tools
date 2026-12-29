@@ -1,0 +1,10 @@
+{
+  "name": "onionkimchi-web-tools-hub",
+  "version": "1.0.0",
+  "description": "OnionKimchi Labs Zero-Server Static Web Tools Hub — 100% client-side privacy utilities.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}

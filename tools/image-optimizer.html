@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Browser Image Compressor &amp; PNG/JPEG/WebP Converter — OnionKimchi Labs</title>
+  <meta name="description" content="Compress and convert PNG, JPEG, and WebP images 100% locally in your browser using HTML5 Canvas API. Zero file uploads, dimension clamping, and instant file-size savings." />
+  <link rel="canonical" href="https://tools.onionkimchilabs.com/tools/image-optimizer.html" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="stylesheet" href="../assets/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/favicon.svg" alt="OnionKimchi Labs logo" />
+        <span>OnionKimchi Labs</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../index.html">All Tools</a>
+        <a href="csv-json.html">CSV ↔ JSON</a>
+        <a href="json-workbench.html">JSON Diff</a>
+        <a href="jwt-crypto.html">JWT &amp; Hash</a>
+        <a href="cron-explainer.html">Cron</a>
+        <a href="image-optimizer.html" aria-current="page">Images</a>
+        <a href="regex-uuid.html">Regex &amp; UUID</a>
+      </nav>
+      <div class="header-actions">
+        <span class="privacy-pill">100% Client-Side</span>
+        <button type="button" class="btn btn--sm" data-theme-toggle>☾ Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-eyebrow">
+        <span class="privacy-pill">Your photos never leave your browser</span>
+        <span class="badge">HTML5 Canvas Local Engine</span>
+      </div>
+      <h1>Browser Image Compressor &amp; Format Converter</h1>
+      <p>
+        Shrink heavy screenshots, product photos, and web assets into WebP, JPEG, or PNG directly on your device.
+        Optional max-width/max-height clamping preserves aspect ratio and automatically strips EXIF metadata on re-encode.
+      </p>
+    </section>
+
+    <!-- AdSense slot placeholder -->
+    <aside class="ad-slot ad-slot--placeholder" data-ad-slot="topBanner" aria-label="Advertisement">
+      <div class="ad-slot-label">Advertisement</div>
+      <div>Reserved responsive banner slot</div>
+    </aside>
+
+    <section class="panel">
+      <div id="img-dropzone" class="dropzone" tabindex="0" role="button" aria-label="Select or drop an image">
+        <strong>Click to choose an image</strong> or drag &amp; drop a PNG, JPEG, WebP, or GIF here.
+        <div style="margin-top: 6px; font-size: 0.85rem; color: var(--text-soft);">
+          Processed locally via HTML5 Canvas — zero server upload.
+        </div>
+        <input id="img-file" type="file" accept="image/*" hidden />
+      </div>
+
+      <div class="controls-row" style="margin-top: 16px;">
+        <div>
+          <label for="img-format">Output Format</label>
+          <select id="img-format">
+            <option value="image/webp">WebP (Smallest for web)</option>
+            <option value="image/jpeg">JPEG (Universal photos)</option>
+            <option value="image/png">PNG (Lossless / Alpha)</option>
+          </select>
+        </div>
+        <div>
+          <label for="img-quality">Quality: <span id="img-quality-value">82%</span></label>
+          <input id="img-quality" type="range" min="0.1" max="1" step="0.02" value="0.82" />
+        </div>
+        <div>
+          <label for="img-max-width">Max Width (px)</label>
+          <input id="img-max-width" type="number" min="16" max="16000" placeholder="Original" />
+        </div>
+        <div>
+          <label for="img-max-height">Max Height (px)</label>
+          <input id="img-max-height" type="number" min="16" max="16000" placeholder="Original" />
+        </div>
+        <div>
+          <label for="img-bg-color">JPEG Matte Color</label>
+          <input id="img-bg-color" type="text" value="#ffffff" style="width: 110px;" />
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <label class="field-inline">
+          <input id="img-keep-aspect" type="checkbox" checked />
+          Preserve aspect ratio (never upscale)
+        </label>
+        <button id="btn-img-optimize" type="button" class="btn btn--primary">Re-compress</button>
+        <button id="btn-img-download" type="button" class="btn" disabled>Download Optimized Image</button>
+      </div>
+
+      <div id="img-status" class="status-box" role="status">Drop or select an image to start optimizing.</div>
+      <div id="img-stats" class="stats-strip"></div>
+
+      <div class="split-grid">
+        <div>
+          <h3>Original Preview</h3>
+          <div id="img-preview-original" class="preview-box">
+            <span style="color: var(--text-soft);">No image selected</span>
+          </div>
+        </div>
+        <div>
+          <h3>Optimized Preview</h3>
+          <div id="img-preview-output" class="preview-box">
+            <span style="color: var(--text-soft);">Output preview appears here</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-section">
+      <h2>Choosing Between WebP, JPEG, and PNG for Web Performance</h2>
+      <p>
+        Images routinely account for more than half of a web page's download weight. Picking the right format and
+        clamping dimensions to the actual display size dramatically improves Core Web Vitals (especially Largest
+        Contentful Paint, LCP) without visible quality degradation.
+      </p>
+      <ul>
+        <li><strong>WebP (Quality 78–85%):</strong> Best default for modern websites. Supports transparency while typically producing 25–45% smaller files than equivalent JPEGs or PNGs.</li>
+        <li><strong>JPEG (Quality 80–85%):</strong> Ideal for legacy email clients and photography where transparency is not required. Set the matte color when converting transparent PNGs to JPEG.</li>
+        <li><strong>PNG (Lossless):</strong> Best for crisp UI icons, diagrams, or assets requiring pixel-exact lossless edges and alpha transparency.</li>
+      </ul>
+
+      <h3>Privacy Bonus: Automatic EXIF Metadata Removal</h3>
+      <p>
+        Photos taken on smartphones often embed GPS coordinates, camera serial info, and timestamps inside EXIF headers.
+        Re-encoding an image through HTML5 Canvas generates a clean pixel buffer without carrying over hidden EXIF
+        location data—entirely on your own device.
+      </p>
+
+      <h3>Frequently Asked Questions</h3>
+      <div class="faq-list">
+        <details>
+          <summary>Why did converting a JPEG to PNG make the file larger?</summary>
+          <p>PNG uses lossless compression designed for flat graphics, whereas JPEG uses lossy compression tuned for continuous-tone photos. To reduce file size, convert to WebP or JPEG and clamp oversized dimensions.</p>
+        </details>
+        <details>
+          <summary>Does max width/height stretch or upscale small images?</summary>
+          <p>No. When "Preserve aspect ratio" is enabled, our dimension clamping engine only scales down images that exceed your limits and never upscales smaller assets.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- AdSense slot placeholder -->
+    <aside class="ad-slot ad-slot--placeholder" data-ad-slot="bottomBanner" aria-label="Advertisement">
+      <div class="ad-slot-label">Advertisement</div>
+      <div>Reserved bottom display unit</div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; 2026 OnionKimchi Labs. 100% Client-Side Web Utilities.</div>
+      <div class="footer-links">
+        <a href="../about.html">About</a>
+        <a href="../privacy.html">Privacy Policy</a>
+        <a href="../terms.html">Terms of Service</a>
+        <a href="../contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="../src/pages/imageOptimizerPage.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — OnionKimchi Labs Web Tools Hub</title>
+  <meta name="description" content="Learn about OnionKimchi Labs and our zero-server, 100% client-side architecture for fast and private web tools." />
+  <link rel="canonical" href="https://tools.onionkimchilabs.com/about.html" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/favicon.svg" alt="OnionKimchi Labs logo" />
+        <span>OnionKimchi Labs</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">All Tools</a>
+        <a href="tools/csv-json.html">CSV ↔ JSON</a>
+        <a href="tools/json-workbench.html">JSON Diff</a>
+        <a href="tools/jwt-crypto.html">JWT &amp; Hash</a>
+        <a href="tools/cron-explainer.html">Cron</a>
+        <a href="tools/image-optimizer.html">Images</a>
+        <a href="tools/regex-uuid.html">Regex &amp; UUID</a>
+      </nav>
+      <div class="header-actions">
+        <span class="privacy-pill">100% Client-Side</span>
+        <button type="button" class="btn btn--sm" data-theme-toggle>☾ Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="guide-section" style="margin-top: 0;">
+      <h1>About OnionKimchi Labs</h1>
+      <p>
+        <strong>OnionKimchi Labs</strong> builds focused, privacy-first web utilities for software engineers,
+        data analysts, DevOps teams, and everyday office professionals. Our guiding principle is simple:
+        <em>modern browsers are powerful enough to handle routine file conversions, formatting, cryptography,
+        and image optimization without ever touching a remote server.</em>
+      </p>
+
+      <h2>Our Engineering Principles</h2>
+      <ul>
+        <li><strong>Zero-Server Privacy:</strong> Every tool runs locally using standard HTML5, ES Modules, Canvas, and Web Crypto APIs. Your files and tokens never leave your device.</li>
+        <li><strong>Standards-Driven Correctness:</strong> Our converters and parsers follow real-world specifications—including RFC 4180 for CSV, OWASP CSV Formula Injection mitigation, RFC 7519 for JWT inspection, and IANA timezones for Cron simulation.</li>
+        <li><strong>Fast &amp; Dependency-Free:</strong> Built with pure vanilla HTML, CSS, and JavaScript—no bloated frameworks, no trackers, and instant loading on mobile and desktop alike.</li>
+        <li><strong>Accessible &amp; Ergonomic:</strong> Crisp typography, clear error messages with line/column locations, keyboard-friendly controls, and persistent Light/Dark mode.</li>
+      </ul>
+
+      <h2>Current Utility Suite</h2>
+      <ul>
+        <li><a href="tools/csv-json.html">CSV ↔ JSON Converter &amp; Excel Formula-Injection Sanitizer</a></li>
+        <li><a href="tools/json-workbench.html">JSON Formatter, Validator, Minifier &amp; Key-by-Key Diff Viewer</a></li>
+        <li><a href="tools/jwt-crypto.html">JWT Decoder, Base64/URL Codec &amp; Web Crypto SHA-256 Hasher</a></li>
+        <li><a href="tools/cron-explainer.html">Cron Expression Human Explainer &amp; Next-10-Runs Timezone Simulator</a></li>
+        <li><a href="tools/image-optimizer.html">Browser Image Compressor &amp; PNG/JPEG/WebP Converter</a></li>
+        <li><a href="tools/regex-uuid.html">Live Regex Tester, Bulk UUID v4 &amp; Secure Password Generator</a></li>
+      </ul>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; 2026 OnionKimchi Labs. 100% Client-Side Web Utilities.</div>
+      <div class="footer-links">
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { initCommonPage } from './src/ui.js';
+    initCommonPage();
+  </script>
+</body>
+</html>

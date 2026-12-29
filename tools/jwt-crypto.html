@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JWT Decoder, Base64/URL Codec &amp; SHA-256 Hash — OnionKimchi Labs</title>
+  <meta name="description" content="Inspect JWT headers, payloads, and live expiration locally. Encode/decode UTF-8 Base64, Base64URL, and URL strings, and generate SHA-256/384/512 hashes with Web Crypto API." />
+  <link rel="canonical" href="https://tools.onionkimchilabs.com/tools/jwt-crypto.html" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="stylesheet" href="../assets/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/favicon.svg" alt="OnionKimchi Labs logo" />
+        <span>OnionKimchi Labs</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../index.html">All Tools</a>
+        <a href="csv-json.html">CSV ↔ JSON</a>
+        <a href="json-workbench.html">JSON Diff</a>
+        <a href="jwt-crypto.html" aria-current="page">JWT &amp; Hash</a>
+        <a href="cron-explainer.html">Cron</a>
+        <a href="image-optimizer.html">Images</a>
+        <a href="regex-uuid.html">Regex &amp; UUID</a>
+      </nav>
+      <div class="header-actions">
+        <span class="privacy-pill">100% Client-Side</span>
+        <button type="button" class="btn btn--sm" data-theme-toggle>☾ Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-eyebrow">
+        <span class="privacy-pill">Your tokens never leave your browser</span>
+        <span class="badge">Native Web Crypto API</span>
+      </div>
+      <h1>JWT Decoder, Base64 / URL Codec &amp; SHA-256 Hasher</h1>
+      <p>
+        Safely decode JSON Web Tokens (Header, Payload, and live <code>exp</code>/<code>nbf</code> status), convert
+        UTF-8 Base64/Base64URL and URL-encoded strings, and compute SHA-256, SHA-384, or SHA-512 digests locally.
+      </p>
+    </section>
+
+    <!-- AdSense slot placeholder -->
+    <aside class="ad-slot ad-slot--placeholder" data-ad-slot="topBanner" aria-label="Advertisement">
+      <div class="ad-slot-label">Advertisement</div>
+      <div>Reserved responsive banner slot</div>
+    </aside>
+
+    <section class="panel">
+      <div class="tab-bar" role="tablist">
+        <button type="button" class="btn is-active" data-tab-target="tab-jwt">JWT Decoder</button>
+        <button type="button" class="btn" data-tab-target="tab-codec">Base64 &amp; URL Codec</button>
+        <button type="button" class="btn" data-tab-target="tab-hash">SHA-256 / Hash</button>
+      </div>
+
+      <!-- JWT Panel -->
+      <div id="tab-jwt" class="tab-panel">
+        <div class="field">
+          <label for="jwt-input">JWT Token (supports optional <code>Bearer </code> prefix)</label>
+          <textarea id="jwt-input" class="mono compact" spellcheck="false" placeholder="eyJhbGciOi..."></textarea>
+        </div>
+        <div class="controls-row">
+          <button id="btn-jwt-decode" type="button" class="btn btn--primary">Decode JWT</button>
+          <button id="btn-jwt-sample" type="button" class="btn">Load Sample Token</button>
+          <button id="btn-jwt-copy-payload" type="button" class="btn">Copy Payload JSON</button>
+        </div>
+
+        <div id="jwt-status" class="status-box" role="status">Paste a JWT to inspect.</div>
+
+        <div class="split-grid">
+          <div>
+            <h3>Header</h3>
+            <pre id="jwt-header" class="code-block"></pre>
+          </div>
+          <div>
+            <h3>Payload</h3>
+            <pre id="jwt-payload" class="code-block"></pre>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 18px;">Registered Claims &amp; Timestamps</h3>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Claim</th>
+              <th>Decoded Value</th>
+            </tr>
+          </thead>
+          <tbody id="jwt-claims-body"></tbody>
+        </table>
+      </div>
+
+      <!-- Base64 / URL Panel -->
+      <div id="tab-codec" class="tab-panel" hidden>
+        <div class="controls-row">
+          <button id="btn-b64-enc" type="button" class="btn btn--primary">Base64 Encode</button>
+          <button id="btn-b64-dec" type="button" class="btn">Base64 Decode</button>
+          <button id="btn-url-enc" type="button" class="btn">URL Encode</button>
+          <button id="btn-url-dec" type="button" class="btn">URL Decode</button>
+          <button id="btn-codec-copy" type="button" class="btn">Copy Output</button>
+          <label class="field-inline">
+            <input id="codec-urlsafe" type="checkbox" />
+            URL-safe Base64URL (<code>-</code>, <code>_</code>, no padding)
+          </label>
+        </div>
+        <div id="codec-status" class="status-box" role="status">Ready.</div>
+        <div class="split-grid">
+          <div class="field">
+            <label for="codec-input">Input Text (Full UTF-8 / Emoji / Korean supported)</label>
+            <textarea id="codec-input" class="mono compact" spellcheck="false"></textarea>
+          </div>
+          <div class="field">
+            <label for="codec-output">Output</label>
+            <textarea id="codec-output" class="mono compact" spellcheck="false" readonly></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- SHA Hash Panel -->
+      <div id="tab-hash" class="tab-panel" hidden>
+        <div class="controls-row">
+          <div>
+            <label for="hash-alg">Algorithm</label>
+            <select id="hash-alg">
+              <option value="SHA-256">SHA-256 (Recommended)</option>
+              <option value="SHA-384">SHA-384</option>
+              <option value="SHA-512">SHA-512</option>
+              <option value="SHA-1">SHA-1 (Legacy compatibility)</option>
+            </select>
+          </div>
+          <button id="btn-hash-run" type="button" class="btn btn--primary">Compute Hash</button>
+          <button id="btn-hash-copy-hex" type="button" class="btn">Copy Hex</button>
+          <button id="btn-hash-copy-b64" type="button" class="btn">Copy Base64</button>
+        </div>
+        <div class="field">
+          <label for="hash-input">Input String</label>
+          <textarea id="hash-input" class="mono compact" spellcheck="false"></textarea>
+        </div>
+        <div class="split-grid">
+          <div class="field">
+            <label for="hash-hex">Digest (Hexadecimal)</label>
+            <input id="hash-hex" class="mono" type="text" readonly />
+          </div>
+          <div class="field">
+            <label for="hash-b64">Digest (Base64)</label>
+            <input id="hash-b64" class="mono" type="text" readonly />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-section">
+      <h2>Security Guide: Inspecting JWTs &amp; Hashes Locally</h2>
+      <p>
+        JSON Web Tokens (RFC 7519) consist of three Base64URL-encoded segments separated by dots:
+        <code>header.payload.signature</code>. Because a live JWT often acts as a bearer credential granting API access,
+        pasting active tokens into server-backed websites can expose session access in third-party server logs. Running
+        decoding exclusively in client-side JavaScript removes that entire exposure vector.
+      </p>
+
+      <h3>Decoding vs. Cryptographic Verification</h3>
+      <p>
+        Remember that decoding a JWT payload does <strong>not</strong> verify its cryptographic signature. Anyone can
+        inspect the JSON claims inside an unencrypted JWS token, while signature verification must always be enforced on
+        your backend using your signing secret or public JWKS key. Never trust tokens whose header specifies
+        <code>"alg": "none"</code>.
+      </p>
+
+      <h3>Frequently Asked Questions</h3>
+      <div class="faq-list">
+        <details>
+          <summary>Why does standard browser atob() fail on Korean, Japanese, or emoji Base64 strings?</summary>
+          <p>The legacy browser <code>btoa</code>/<code>atob</code> functions operate on Latin-1 code units rather than UTF-8 bytes. Our encoder uses <code>TextEncoder</code> and <code>TextDecoder</code> so multi-byte Unicode text round-trips cleanly.</p>
+        </details>
+        <details>
+          <summary>How is SHA-256 calculated without an external library?</summary>
+          <p>We call the browser's built-in hardware-accelerated <code>crypto.subtle.digest()</code> API defined by the W3C Web Cryptography specification.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- AdSense slot placeholder -->
+    <aside class="ad-slot ad-slot--placeholder" data-ad-slot="bottomBanner" aria-label="Advertisement">
+      <div class="ad-slot-label">Advertisement</div>
+      <div>Reserved bottom display unit</div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; 2026 OnionKimchi Labs. 100% Client-Side Web Utilities.</div>
+      <div class="footer-links">
+        <a href="../about.html">About</a>
+        <a href="../privacy.html">Privacy Policy</a>
+        <a href="../terms.html">Terms of Service</a>
+        <a href="../contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="../src/pages/jwtCryptoPage.js"></script>
+</body>
+</html>

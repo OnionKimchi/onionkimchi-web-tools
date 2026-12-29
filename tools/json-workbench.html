@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JSON Formatter, Validator, Minifier &amp; Key-by-Key Diff Viewer — OnionKimchi Labs</title>
+  <meta name="description" content="Format, validate with line and column diagnostics, minify, sort keys, and run recursive key-by-key diffs on JSON documents 100% locally in your browser." />
+  <link rel="canonical" href="https://tools.onionkimchilabs.com/tools/json-workbench.html" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="stylesheet" href="../assets/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/favicon.svg" alt="OnionKimchi Labs logo" />
+        <span>OnionKimchi Labs</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../index.html">All Tools</a>
+        <a href="csv-json.html">CSV ↔ JSON</a>
+        <a href="json-workbench.html" aria-current="page">JSON Diff</a>
+        <a href="jwt-crypto.html">JWT &amp; Hash</a>
+        <a href="cron-explainer.html">Cron</a>
+        <a href="image-optimizer.html">Images</a>
+        <a href="regex-uuid.html">Regex &amp; UUID</a>
+      </nav>
+      <div class="header-actions">
+        <span class="privacy-pill">100% Client-Side</span>
+        <button type="button" class="btn btn--sm" data-theme-toggle>☾ Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-eyebrow">
+        <span class="privacy-pill">Your files never leave your browser</span>
+        <span class="badge">Formatter + Structural Diff</span>
+      </div>
+      <h1>JSON Formatter, Validator, Minifier &amp; Key-by-Key Diff Viewer</h1>
+      <p>
+        Debug API responses, validate configuration files with line/column error reporting, minify payloads to measure
+        byte savings, or compare two JSON documents recursively by exact JSONPath.
+      </p>
+    </section>
+
+    <!-- AdSense slot placeholder -->
+    <aside class="ad-slot ad-slot--placeholder" data-ad-slot="topBanner" aria-label="Advertisement">
+      <div class="ad-slot-label">Advertisement</div>
+      <div>Reserved responsive banner slot</div>
+    </aside>
+
+    <section class="panel">
+      <div class="tab-bar" role="tablist">
+        <button type="button" class="btn is-active" data-tab-target="tab-format">Format / Validate / Minify</button>
+        <button type="button" class="btn" data-tab-target="tab-diff">Key-by-Key Diff Viewer</button>
+      </div>
+
+      <div id="tab-format" class="tab-panel">
+        <div class="controls-row">
+          <div>
+            <label for="json-indent">Indentation</label>
+            <select id="json-indent">
+              <option value="2">2 Spaces</option>
+              <option value="4">4 Spaces</option>
+              <option value="tab">Tab (\t)</option>
+            </select>
+          </div>
+          <label class="field-inline">
+            <input id="json-sort-keys" type="checkbox" />
+            Sort object keys alphabetically
+          </label>
+        </div>
+
+        <div class="controls-row">
+          <button id="btn-format" type="button" class="btn btn--primary">Format / Prettify</button>
+          <button id="btn-validate" type="button" class="btn">Validate Only</button>
+          <button id="btn-minify" type="button" class="btn">Minify</button>
+          <button id="btn-json-sample" type="button" class="btn">Load Sample</button>
+          <button id="btn-json-copy" type="button" class="btn">Copy Output</button>
+          <button id="btn-json-download" type="button" class="btn">Download .json</button>
+        </div>
+
+        <div id="json-status" class="status-box" role="status">Ready.</div>
+        <div id="json-stats" class="stats-strip"></div>
+
+        <div class="split-grid">
+          <div class="field">
+            <label for="json-input">Raw JSON Input</label>
+            <textarea id="json-input" class="mono" spellcheck="false"></textarea>
+          </div>
+          <div class="field">
+            <label for="json-output">Formatted / Minified Output</label>
+            <textarea id="json-output" class="mono" spellcheck="false" readonly></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-diff" class="tab-panel" hidden>
+        <div class="controls-row">
+          <button id="btn-run-diff" type="button" class="btn btn--primary">Compare JSON</button>
+          <button id="btn-diff-sample" type="button" class="btn">Load Sample Diff</button>
+        </div>
+
+        <div id="diff-status" class="status-box" role="status">Paste two JSON documents to compare.</div>
+
+        <div class="split-grid">
+          <div class="field">
+            <label for="diff-left">Left JSON (Baseline / Before)</label>
+            <textarea id="diff-left" class="mono" spellcheck="false"></textarea>
+          </div>
+          <div class="field">
+            <label for="diff-right">Right JSON (Target / After)</label>
+            <textarea id="diff-right" class="mono" spellcheck="false"></textarea>
+          </div>
+        </div>
+
+        <h3>Key-by-Key Differences</h3>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>JSONPath</th>
+              <th>Change</th>
+              <th>Before</th>
+              <th>After</th>
+            </tr>
+          </thead>
+          <tbody id="diff-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="guide-section">
+      <h2>Why Structural JSON Diff Beats Plain Text Diff</h2>
+      <p>
+        Standard line-based diff tools flag dozens of false positives whenever API payloads return keys in a different
+        order or when one file is minified while another is pretty-printed. Our recursive key-by-key diff engine parses
+        both documents into in-memory structures and walks every object property and array index so you see only true
+        semantic changes: <code>added</code>, <code>removed</code>, <code>changed</code>, and <code>type_changed</code>.
+      </p>
+
+      <h3>Common JSON Validation Mistakes</h3>
+      <ul>
+        <li><strong>Trailing commas:</strong> Unlike JavaScript object literals, RFC 8259 JSON forbids trailing commas after the final item in an array or object.</li>
+        <li><strong>Single quotes:</strong> All JSON property names and string values must use double quotes (<code>"key"</code>).</li>
+        <li><strong>Unescaped control characters:</strong> Literal line breaks inside strings must be escaped as <code>\n</code>.</li>
+      </ul>
+
+      <h3>Frequently Asked Questions</h3>
+      <div class="faq-list">
+        <details>
+          <summary>Does sorting keys change array element ordering?</summary>
+          <p>No. Alphabetical key sorting applies strictly to object properties recursively while preserving the exact sequence of every array.</p>
+        </details>
+        <details>
+          <summary>Can I paste API responses containing sensitive customer or billing data?</summary>
+          <p>Yes. Formatting, validation, minification, and diffing happen strictly inside your browser's JavaScript runtime without any network traffic.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- AdSense slot placeholder -->
+    <aside class="ad-slot ad-slot--placeholder" data-ad-slot="bottomBanner" aria-label="Advertisement">
+      <div class="ad-slot-label">Advertisement</div>
+      <div>Reserved bottom display unit</div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; 2026 OnionKimchi Labs. 100% Client-Side Web Utilities.</div>
+      <div class="footer-links">
+        <a href="../about.html">About</a>
+        <a href="../privacy.html">Privacy Policy</a>
+        <a href="../terms.html">Terms of Service</a>
+        <a href="../contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="../src/pages/jsonWorkbenchPage.js"></script>
+</body>
+</html>

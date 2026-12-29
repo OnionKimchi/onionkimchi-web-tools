@@ -1,0 +1,4 @@
+# Google AdSense Authorized Digital Sellers (ads.txt)
+# Replace pub-XXXXXXXXXXXXXXXX with your actual Google AdSense publisher ID (without the "ca-" prefix)
+# once your AdSense account and custom domain are approved.
+google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0

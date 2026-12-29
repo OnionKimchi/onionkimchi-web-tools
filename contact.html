@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — OnionKimchi Labs Web Tools Hub</title>
+  <meta name="description" content="Contact OnionKimchi Labs for bug reports, feature requests, privacy inquiries, or partnerships." />
+  <link rel="canonical" href="https://tools.onionkimchilabs.com/contact.html" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/favicon.svg" alt="OnionKimchi Labs logo" />
+        <span>OnionKimchi Labs</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">All Tools</a>
+        <a href="tools/csv-json.html">CSV ↔ JSON</a>
+        <a href="tools/json-workbench.html">JSON Diff</a>
+        <a href="tools/jwt-crypto.html">JWT &amp; Hash</a>
+        <a href="tools/cron-explainer.html">Cron</a>
+        <a href="tools/image-optimizer.html">Images</a>
+        <a href="tools/regex-uuid.html">Regex &amp; UUID</a>
+      </nav>
+      <div class="header-actions">
+        <span class="privacy-pill">100% Client-Side</span>
+        <button type="button" class="btn btn--sm" data-theme-toggle>☾ Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="guide-section" style="margin-top: 0;">
+      <h1>Contact OnionKimchi Labs</h1>
+      <p>
+        Have a suggestion for a new zero-server utility, spotted an edge case in a parser, or have a privacy or
+        compliance inquiry? We'd love to hear from you.
+      </p>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Direct Support &amp; Inquiries</h2>
+        </div>
+        <p>
+          <strong>Email:</strong>
+          <a href="mailto:hello@onionkimchilabs.com">hello@onionkimchilabs.com</a>
+        </p>
+        <p>
+          <strong>Response Window:</strong> We typically respond within 2–3 business days. Because this hub is a
+          100% static zero-server web app, we do not embed third-party tracking contact forms.
+        </p>
+      </div>
+
+      <h2>When Reporting a Tool Bug</h2>
+      <p>To help us reproduce and fix issues quickly, please include:</p>
+      <ul>
+        <li>The name of the tool (e.g., CSV ↔ JSON Converter, Cron Explainer).</li>
+        <li>Your browser name and version (e.g., Chrome 130, Safari 18, Firefox 132).</li>
+        <li>A minimal, non-sensitive sample input (please never email real secrets, production JWTs, or private customer data).</li>
+        <li>What you expected to happen versus what actually appeared.</li>
+      </ul>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; 2026 OnionKimchi Labs. 100% Client-Side Web Utilities.</div>
+      <div class="footer-links">
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { initCommonPage } from './src/ui.js';
+    initCommonPage();
+  </script>
+</body>
+</html>

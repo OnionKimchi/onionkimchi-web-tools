@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OnionKimchi Labs — Zero-Server Client-Side Web Tools Hub</title>
+  <meta name="description" content="Free, fast, 100% browser-based developer and office utilities by OnionKimchi Labs. Convert CSV/JSON, format & diff JSON, decode JWTs, explain cron jobs, compress images, and test regex without ever uploading your files." />
+  <link rel="canonical" href="https://tools.onionkimchilabs.com/" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/favicon.svg" alt="OnionKimchi Labs logo" />
+        <span>OnionKimchi Labs</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html" aria-current="page">All Tools</a>
+        <a href="tools/csv-json.html">CSV ↔ JSON</a>
+        <a href="tools/json-workbench.html">JSON Diff</a>
+        <a href="tools/jwt-crypto.html">JWT &amp; Hash</a>
+        <a href="tools/cron-explainer.html">Cron</a>
+        <a href="tools/image-optimizer.html">Images</a>
+        <a href="tools/regex-uuid.html">Regex &amp; UUID</a>
+      </nav>
+      <div class="header-actions">
+        <span class="privacy-pill">100% Client-Side</span>
+        <button type="button" class="btn btn--sm" data-theme-toggle>☾ Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-eyebrow">
+        <span class="privacy-pill">Your files never leave your browser</span>
+        <span class="badge">Zero Server · Zero Uploads</span>
+      </div>
+      <h1>Fast, Private Developer &amp; Office Utilities</h1>
+      <p>
+        Every tool in OnionKimchi Labs' Web Tools Hub runs locally inside your browser using native Web APIs
+        (HTML5 Canvas, Web Crypto, and ES Modules). Inspect sensitive JWTs, sanitize Excel CSV exports, diff
+        production JSON configs, and compress images with zero server transmission.
+      </p>
+      <div class="hero-trust-row">
+        <span class="trust-chip">No account or signup required</span>
+        <span class="trust-chip">Works offline once loaded</span>
+        <span class="trust-chip">Auditable vanilla JS architecture</span>
+        <span class="trust-chip">Hosted on Cloudflare Pages</span>
+      </div>
+    </section>
+
+    <!-- AdSense slot placeholder -->
+    <aside class="ad-slot ad-slot--placeholder" data-ad-slot="topBanner" aria-label="Advertisement">
+      <div class="ad-slot-label">Advertisement</div>
+      <div>Reserved responsive banner slot (configure <code>ca-pub-XXXXXXXXXXXXXXXX</code> in <code>src/config.js</code>)</div>
+    </aside>
+
+    <section aria-labelledby="tools-heading">
+      <h2 id="tools-heading" class="sr-only">Available Client-Side Tools</h2>
+      <div class="hub-controls">
+        <input
+          id="hub-search"
+          class="search-input"
+          type="search"
+          placeholder="Search tools (e.g., csv, excel, jwt, sha-256, cron, webp, uuid)..."
+          aria-label="Search tools"
+        />
+        <div id="hub-categories" class="category-tabs" role="group" aria-label="Filter by category"></div>
+      </div>
+
+      <div id="hub-tool-grid" class="tool-grid">
+        <a class="tool-card" href="tools/csv-json.html">
+          <div class="tool-card-top">
+            <span class="tool-category">Data &amp; Spreadsheets</span>
+            <span class="badge">OWASP Safe</span>
+          </div>
+          <h2>CSV ↔ JSON &amp; Formula Sanitizer</h2>
+          <p>RFC 4180 compliant CSV/JSON converter with delimiter auto-detection, UTF-8 BOM for Excel, and formula-injection neutralization.</p>
+          <span class="tool-card-cta">Open Tool &rarr;</span>
+        </a>
+        <a class="tool-card" href="tools/json-workbench.html">
+          <div class="tool-card-top">
+            <span class="tool-category">Developer Utilities</span>
+            <span class="badge">Key-by-Key Diff</span>
+          </div>
+          <h2>JSON Formatter, Validator &amp; Diff</h2>
+          <p>Format, validate with line/column diagnostics, minify, sort keys, and compare two JSON documents side by side.</p>
+          <span class="tool-card-cta">Open Tool &rarr;</span>
+        </a>
+        <a class="tool-card" href="tools/jwt-crypto.html">
+          <div class="tool-card-top">
+            <span class="tool-category">Security &amp; Encoding</span>
+            <span class="badge">Web Crypto API</span>
+          </div>
+          <h2>JWT Decoder, Base64, URL &amp; SHA-256</h2>
+          <p>Inspect JWT headers, payloads, and expiration status locally. Encode/decode Base64/URL strings and hash with SHA-256/384/512.</p>
+          <span class="tool-card-cta">Open Tool &rarr;</span>
+        </a>
+        <a class="tool-card" href="tools/cron-explainer.html">
+          <div class="tool-card-top">
+            <span class="tool-category">DevOps &amp; Scheduling</span>
+            <span class="badge">Timezone Aware</span>
+          </div>
+          <h2>Cron Explainer &amp; Next-10-Runs</h2>
+          <p>Translate 5-field cron expressions and aliases into plain English and preview the next 10 scheduled runs in any IANA timezone.</p>
+          <span class="tool-card-cta">Open Tool &rarr;</span>
+        </a>
+        <a class="tool-card" href="tools/image-optimizer.html">
+          <div class="tool-card-top">
+            <span class="tool-category">Media &amp; Assets</span>
+            <span class="badge">HTML5 Canvas</span>
+          </div>
+          <h2>Browser Image Compressor &amp; Converter</h2>
+          <p>Compress and convert PNG, JPEG, and WebP images locally via Canvas API with dimension clamping and instant size savings.</p>
+          <span class="tool-card-cta">Open Tool &rarr;</span>
+        </a>
+        <a class="tool-card" href="tools/regex-uuid.html">
+          <div class="tool-card-top">
+            <span class="tool-category">Developer Utilities</span>
+            <span class="badge">CSPRNG</span>
+          </div>
+          <h2>Live Regex Tester, UUID v4 &amp; Passwords</h2>
+          <p>Test JavaScript regular expressions with match groups and flag explanations, plus generate bulk UUID v4s and high-entropy passwords.</p>
+          <span class="tool-card-cta">Open Tool &rarr;</span>
+        </a>
+      </div>
+
+      <div id="hub-empty" class="status-box" hidden>
+        No matching tools found. Try clearing your search filter.
+      </div>
+    </section>
+
+    <section class="guide-section">
+      <h2>Why Zero-Server Utilities Matter for Daily Engineering &amp; Office Work</h2>
+      <p>
+        Many popular online converters quietly upload your CSV spreadsheets, authentication tokens, configuration files,
+        or private screenshots to remote backend servers for processing. Even when those services promise automatic
+        deletion, sending internal business data or customer PII to a third-party API introduces unnecessary compliance
+        and data-leakage risk.
+      </p>
+      <p>
+        OnionKimchi Labs takes a strict <strong>client-side-first architecture</strong>. All static HTML, CSS, and
+        JavaScript modules are served directly from a global edge CDN, and every transformation executes inside your
+        browser's JavaScript sandbox. You can verify this yourself by opening your browser's Network tab (DevTools)
+        while converting files or hashing secrets: zero tool payloads ever leave your machine.
+      </p>
+
+      <h3>Frequently Asked Questions</h3>
+      <div class="faq-list">
+        <details>
+          <summary>Are my CSV files, JSON payloads, JWT tokens, or images ever uploaded?</summary>
+          <p>No. Every utility processes input entirely in browser memory using standard Web APIs such as FileReader, HTML5 Canvas, Intl.DateTimeFormat, and crypto.subtle. We do not operate a backend processing server or database.</p>
+        </details>
+        <details>
+          <summary>How can I verify that a tool really works offline?</summary>
+          <p>Open any tool page, switch your browser or DevTools Network tab to Offline mode, and run a conversion, hash, or image compression. Because there are no API calls involved, every tool continues to work instantaneously.</p>
+        </details>
+        <details>
+          <summary>Why are there ad spaces on a privacy-focused site?</summary>
+          <p>Non-intrusive contextual display ads keep all six utilities completely free with no paywalls, rate limits, or sign-up gates. Advertising scripts never have access to the files or text you enter inside tool workspaces. Read our <a href="privacy.html">Privacy Policy</a> for full details.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- AdSense slot placeholder -->
+    <aside class="ad-slot ad-slot--placeholder" data-ad-slot="bottomBanner" aria-label="Advertisement">
+      <div class="ad-slot-label">Advertisement</div>
+      <div>Reserved bottom display unit (activates automatically once AdSense is configured)</div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; 2026 OnionKimchi Labs. 100% Client-Side Web Utilities.</div>
+      <div class="footer-links">
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="src/pages/homePage.js"></script>
+</body>
+</html>

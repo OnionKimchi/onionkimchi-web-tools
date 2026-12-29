@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — OnionKimchi Labs Web Tools Hub</title>
+  <meta name="description" content="Privacy Policy for OnionKimchi Labs Zero-Server Web Tools Hub, detailing our 100% client-side processing guarantee, local storage preferences, and Google AdSense cookie disclosure." />
+  <link rel="canonical" href="https://tools.onionkimchilabs.com/privacy.html" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/favicon.svg" alt="OnionKimchi Labs logo" />
+        <span>OnionKimchi Labs</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">All Tools</a>
+        <a href="tools/csv-json.html">CSV ↔ JSON</a>
+        <a href="tools/json-workbench.html">JSON Diff</a>
+        <a href="tools/jwt-crypto.html">JWT &amp; Hash</a>
+        <a href="tools/cron-explainer.html">Cron</a>
+        <a href="tools/image-optimizer.html">Images</a>
+        <a href="tools/regex-uuid.html">Regex &amp; UUID</a>
+      </nav>
+      <div class="header-actions">
+        <span class="privacy-pill">100% Client-Side</span>
+        <button type="button" class="btn btn--sm" data-theme-toggle>☾ Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="guide-section" style="margin-top: 0;">
+      <h1>Privacy Policy</h1>
+      <p><strong>Effective Date:</strong> January 1, 2026 &middot; <strong>Operator:</strong> OnionKimchi Labs</p>
+
+      <h2>1. Zero-Server Data Processing Guarantee</h2>
+      <p>
+        All utilities hosted on OnionKimchi Labs Web Tools Hub (including CSV/JSON conversion, JSON formatting and
+        diffing, JWT decoding, Base64/URL encoding, SHA hashing, Cron simulation, HTML5 Canvas image optimization,
+        Regex testing, and UUID/password generation) run <strong>100% locally inside your web browser</strong>.
+      </p>
+      <p>
+        We do not upload, transmit, log, store, or inspect any text, files, images, credentials, or tokens you enter
+        into our tools. When you close or refresh a browser tab, your working data is cleared from memory.
+      </p>
+
+      <h2>2. Browser Local Storage</h2>
+      <p>
+        We store a single lightweight preference key (<code>okl-theme</code>) in your browser's
+        <code>localStorage</code> solely to remember your Light/Dark mode choice. No personal identifiers or tool
+        inputs are saved in cookies or local storage by OnionKimchi Labs.
+      </p>
+
+      <h2>3. Hosting &amp; Standard Server Access Logs</h2>
+      <p>
+        This static website is served via Cloudflare Pages. Like any web host, Cloudflare may temporarily process
+        standard HTTP request metadata (such as IP address, user-agent, requested URL, and timestamp) to deliver
+        static assets securely and prevent abuse or DDoS attacks.
+      </p>
+
+      <h2>4. Third-Party Advertising (Google AdSense)</h2>
+      <p>
+        To keep all utilities free without subscriptions or paywalls, this site may display third-party advertisements
+        through <strong>Google AdSense</strong> once enabled.
+      </p>
+      <ul>
+        <li>Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites.</li>
+        <li>Google's use of advertising cookies enables it and its partners to serve ads to you based on your visit to this site and/or other sites on the Internet.</li>
+        <li>You may opt out of personalized advertising at any time by visiting <a href="https://adssettings.google.com" rel="noopener noreferrer" target="_blank">Google Ads Settings</a> or <a href="https://www.aboutads.info/choices/" rel="noopener noreferrer" target="_blank">aboutads.info</a>.</li>
+        <li>Visitors in the EEA, UK, and applicable jurisdictions are presented with consent options in accordance with GDPR and ePrivacy regulations when ads are active.</li>
+      </ul>
+
+      <h2>5. Children's Privacy</h2>
+      <p>
+        Our developer and office utilities are intended for a general adult and professional audience. We do not
+        knowingly collect personal information from children under 13 (or the applicable age of digital consent in your jurisdiction).
+      </p>
+
+      <h2>6. Contact Us</h2>
+      <p>
+        If you have questions about this Privacy Policy, please reach out via our <a href="contact.html">Contact page</a>
+        or email <code>hello@onionkimchilabs.com</code>.
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; 2026 OnionKimchi Labs. 100% Client-Side Web Utilities.</div>
+      <div class="footer-links">
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { initCommonPage } from './src/ui.js';
+    initCommonPage();
+  </script>
+</body>
+</html>
