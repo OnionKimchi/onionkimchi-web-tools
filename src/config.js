@@ -91,5 +91,49 @@ export const TOOLS_CATALOG = [
     description:
       'Test JavaScript regular expressions with match groups and flag explanations, plus generate bulk UUID v4s and high-entropy passwords.',
     keywords: ['regex', 'regexp', 'uuid', 'guid', 'password', 'entropy', 'random', 'generator']
+  },
+  {
+    id: 'text-diff',
+    name: 'Text & Code Diff Checker',
+    shortName: 'Text Diff',
+    path: 'tools/text-diff.html',
+    category: 'Developer Utilities',
+    badge: 'LCS Engine',
+    description:
+      'Compare text and code line by line with an LCS diff engine, ignore whitespace or case, view side-by-side or inline, and export unified diffs.',
+    keywords: ['diff', 'compare', 'text', 'code', 'lcs', 'unified diff', 'patch', 'side by side']
+  },
+  {
+    id: 'sql-formatter',
+    name: 'SQL Formatter & Safety Linter',
+    shortName: 'SQL Linter',
+    path: 'tools/sql-formatter.html',
+    category: 'Data & Spreadsheets',
+    badge: 'Safety Linter',
+    description:
+      'Format SQL queries with clean clause indentation and keyword casing, plus run an offline safety linter for missing WHERE clauses, DROP/TRUNCATE, SELECT *, and SQL injection patterns.',
+    keywords: ['sql', 'format', 'prettify', 'linter', 'safety', 'postgres', 'mysql', 'query']
+  },
+  {
+    id: 'timestamp-converter',
+    name: 'Unix Timestamp & Timezone Converter',
+    shortName: 'Timestamp',
+    path: 'tools/timestamp-converter.html',
+    category: 'DevOps & Scheduling',
+    badge: 'IANA Timezones',
+    description:
+      'Auto-detect Unix seconds, milliseconds, and ISO 8601 strings, convert across major global IANA timezones with relative deltas, and build epoch values from calendar inputs.',
+    keywords: ['timestamp', 'unix', 'epoch', 'iso 8601', 'timezone', 'utc', 'seoul', 'converter']
+  },
+  {
+    id: 'markdown-html',
+    name: 'Markdown ↔ HTML Converter & Sanitizer',
+    shortName: 'MD ↔ HTML',
+    path: 'tools/markdown-html.html',
+    category: 'Content & Docs',
+    badge: 'XSS Safe',
+    description:
+      'Render Markdown to safe HTML with tables, fenced code blocks, and javascript: URL blocking, convert HTML back to Markdown, strip XSS tags, and inspect reading-time stats.',
+    keywords: ['markdown', 'html', 'sanitize', 'xss', 'converter', 'gfm', 'tables', 'reading time']
   }
 ];

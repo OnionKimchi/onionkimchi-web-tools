@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Text &amp; Code Diff Checker — Unified &amp; Side-by-Side LCS Diff — OnionKimchi Labs</title>
+  <meta name="description" content="Compare text, configs, and source code locally with an LCS line-by-line diff engine. Supports ignore whitespace, ignore case, side-by-side/inline views, and unified diff export." />
+  <link rel="canonical" href="https://tools.onionkimchilabs.com/tools/text-diff.html" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="stylesheet" href="../assets/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/favicon.svg" alt="OnionKimchi Labs logo" />
+        <span>OnionKimchi Labs</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../index.html">All Tools</a>
+        <a href="csv-json.html">CSV ↔ JSON</a>
+        <a href="json-workbench.html">JSON Diff</a>
+        <a href="jwt-crypto.html">JWT &amp; Hash</a>
+        <a href="cron-explainer.html">Cron</a>
+        <a href="image-optimizer.html">Images</a>
+        <a href="regex-uuid.html">Regex &amp; UUID</a>
+        <a href="text-diff.html" aria-current="page">Text Diff</a>
+        <a href="sql-formatter.html">SQL Linter</a>
+        <a href="timestamp-converter.html">Timestamp</a>
+        <a href="markdown-html.html">MD ↔ HTML</a>
+      </nav>
+      <div class="header-actions">
+        <span class="privacy-pill">100% Client-Side</span>
+        <button type="button" class="btn btn--sm" data-theme-toggle>☾ Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-eyebrow">
+        <span class="privacy-pill">Your files never leave your browser</span>
+        <span class="badge">LCS Line Diff Engine</span>
+      </div>
+      <h1>Text &amp; Code Diff Checker</h1>
+      <p>
+        Compare configuration files, logs, release notes, or source code line by line with an exact Longest Common
+        Subsequence (LCS) algorithm. Inspect changes side by side or inline and export standard unified diffs.
+      </p>
+    </section>
+
+    <!-- AdSense slot placeholder -->
+    <aside class="ad-slot ad-slot--placeholder" data-ad-slot="topBanner" aria-label="Advertisement">
+      <div class="ad-slot-label">Advertisement</div>
+      <div>Reserved responsive banner slot</div>
+    </aside>
+
+    <section class="panel">
+      <div class="controls-row">
+        <button id="btn-diff-compare" type="button" class="btn btn--primary">Compare Texts</button>
+        <button id="btn-diff-swap" type="button" class="btn">Swap Sides</button>
+        <button id="btn-diff-sample" type="button" class="btn">Load Sample</button>
+        <button id="btn-diff-clear" type="button" class="btn">Clear</button>
+        <button id="btn-diff-copy-unified" type="button" class="btn">Copy Unified Diff</button>
+        <button id="btn-diff-download" type="button" class="btn">Download .diff</button>
+      </div>
+
+      <div class="controls-row">
+        <label class="field-inline">
+          <input id="diff-ignore-ws" type="checkbox" />
+          Ignore whitespace differences
+        </label>
+        <label class="field-inline">
+          <input id="diff-ignore-case" type="checkbox" />
+          Ignore letter case
+        </label>
+        <div class="controls-row" style="margin-bottom: 0; margin-left: auto;">
+          <button type="button" class="btn btn--sm is-active" data-diff-view="side-by-side">Side-by-Side</button>
+          <button type="button" class="btn btn--sm" data-diff-view="inline">Inline</button>
+          <button type="button" class="btn btn--sm" data-diff-view="unified">Unified (.diff)</button>
+        </div>
+      </div>
+
+      <div class="split-grid">
+        <div class="field">
+          <label for="diff-left">Original Text (Before)</label>
+          <textarea id="diff-left" class="mono" spellcheck="false" placeholder="Paste original text or code..."></textarea>
+        </div>
+        <div class="field">
+          <label for="diff-right">Modified Text (After)</label>
+          <textarea id="diff-right" class="mono" spellcheck="false" placeholder="Paste modified text or code..."></textarea>
+        </div>
+      </div>
+
+      <div id="diff-status" class="status-box" role="status">Ready to compare.</div>
+      <div id="diff-stats" class="stats-strip"></div>
+
+      <div id="diff-visual" class="diff-viewer"></div>
+      <pre id="diff-unified" class="code-block" hidden></pre>
+    </section>
+
+    <section class="guide-section">
+      <h2>How LCS Line-by-Line Diffing Works</h2>
+      <p>
+        This tool computes the Longest Common Subsequence (LCS) across both inputs after trimming identical prefix and
+        suffix lines. By matching the longest preserved sequence of lines, insertions and deletions stay minimal and
+        deterministic rather than cascading across the rest of the file.
+      </p>
+
+      <h3>Understanding Unified Diff Output</h3>
+      <ul>
+        <li><strong>File headers (<code>---</code> / <code>+++</code>):</strong> Identify the baseline and modified files.</li>
+        <li><strong>Hunk headers (<code>@@ -l,s +r,t @@</code>):</strong> Indicate starting line numbers and line counts for each changed region with 3 lines of surrounding context.</li>
+        <li><strong>Line prefixes:</strong> A leading space marks unchanged context, <code>-</code> marks a removed line, and <code>+</code> marks an added line.</li>
+      </ul>
+
+      <h3>Frequently Asked Questions</h3>
+      <div class="faq-list">
+        <details>
+          <summary>What does "Ignore whitespace differences" normalize?</summary>
+          <p>It trims leading and trailing spaces on each line and collapses internal runs of tabs or spaces to a single space during comparison, while keeping your original text intact in the display.</p>
+        </details>
+        <details>
+          <summary>Can I paste private configuration files or source code safely?</summary>
+          <p>Yes. The LCS diff engine and unified patch exporter execute strictly in your browser's JavaScript engine with zero network requests.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- AdSense slot placeholder -->
+    <aside class="ad-slot ad-slot--placeholder" data-ad-slot="bottomBanner" aria-label="Advertisement">
+      <div class="ad-slot-label">Advertisement</div>
+      <div>Reserved bottom display unit</div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; 2026 OnionKimchi Labs. 100% Client-Side Web Utilities.</div>
+      <div class="footer-links">
+        <a href="../about.html">About</a>
+        <a href="../privacy.html">Privacy Policy</a>
+        <a href="../terms.html">Terms of Service</a>
+        <a href="../contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="../src/pages/textDiffPage.js"></script>
+</body>
+</html>

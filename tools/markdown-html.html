@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Markdown ↔ HTML Converter &amp; XSS Sanitizer — OnionKimchi Labs</title>
+  <meta name="description" content="Convert Markdown to clean sanitized HTML with headings, tables, fenced code blocks, and javascript: URL blocking, convert HTML back to Markdown, strip XSS tags, and view reading-time stats locally." />
+  <link rel="canonical" href="https://tools.onionkimchilabs.com/tools/markdown-html.html" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="stylesheet" href="../assets/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/favicon.svg" alt="OnionKimchi Labs logo" />
+        <span>OnionKimchi Labs</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../index.html">All Tools</a>
+        <a href="csv-json.html">CSV ↔ JSON</a>
+        <a href="json-workbench.html">JSON Diff</a>
+        <a href="jwt-crypto.html">JWT &amp; Hash</a>
+        <a href="cron-explainer.html">Cron</a>
+        <a href="image-optimizer.html">Images</a>
+        <a href="regex-uuid.html">Regex &amp; UUID</a>
+        <a href="text-diff.html">Text Diff</a>
+        <a href="sql-formatter.html">SQL Linter</a>
+        <a href="timestamp-converter.html">Timestamp</a>
+        <a href="markdown-html.html" aria-current="page">MD ↔ HTML</a>
+      </nav>
+      <div class="header-actions">
+        <span class="privacy-pill">100% Client-Side</span>
+        <button type="button" class="btn btn--sm" data-theme-toggle>☾ Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-eyebrow">
+        <span class="privacy-pill">Your documents never leave your browser</span>
+        <span class="badge">XSS-Safe Sanitizer</span>
+      </div>
+      <h1>Markdown ↔ HTML Converter &amp; Sanitizer</h1>
+      <p>
+        Render Markdown with tables, fenced code blocks, lists, and blockquotes into clean HTML with automatic
+        <code>javascript:</code> URL blocking and XSS tag stripping, or convert sanitized HTML back to Markdown.
+      </p>
+    </section>
+
+    <!-- AdSense slot placeholder -->
+    <aside class="ad-slot ad-slot--placeholder" data-ad-slot="topBanner" aria-label="Advertisement">
+      <div class="ad-slot-label">Advertisement</div>
+      <div>Reserved responsive banner slot</div>
+    </aside>
+
+    <section class="panel">
+      <div class="tab-bar" role="tablist">
+        <button type="button" class="btn is-active" data-tab-target="tab-md2html">Markdown → Safe HTML</button>
+        <button type="button" class="btn" data-tab-target="tab-html2md">HTML → Markdown &amp; Sanitize</button>
+      </div>
+
+      <div id="tab-md2html" class="tab-panel">
+        <div class="controls-row">
+          <button id="btn-md-convert" type="button" class="btn btn--primary">Convert to HTML</button>
+          <button id="btn-md-sample" type="button" class="btn">Load Sample</button>
+          <button id="btn-md-xss-sample" type="button" class="btn">Load XSS Test</button>
+          <button id="btn-md-copy-html" type="button" class="btn">Copy HTML</button>
+          <button id="btn-md-download-html" type="button" class="btn">Download .html</button>
+          <label class="field-inline" style="margin-left: auto;">
+            <input id="md-sanitize" type="checkbox" checked />
+            Strict XSS sanitization
+          </label>
+        </div>
+
+        <div id="md-status" class="status-box" role="status">Ready.</div>
+        <div id="md-stats" class="stats-strip"></div>
+
+        <div class="split-grid">
+          <div class="field">
+            <label for="md-input">Markdown Input</label>
+            <textarea id="md-input" class="mono" spellcheck="false" placeholder="# Heading&#10;&#10;Write **Markdown** here..."></textarea>
+          </div>
+          <div class="field">
+            <label>Live Safe Preview</label>
+            <div id="md-preview" class="md-preview"></div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="html-output">Sanitized HTML Output</label>
+          <textarea id="html-output" class="mono compact" spellcheck="false" readonly></textarea>
+        </div>
+      </div>
+
+      <div id="tab-html2md" class="tab-panel" hidden>
+        <div class="controls-row">
+          <button id="btn-html2md-convert" type="button" class="btn btn--primary">Convert to Markdown</button>
+          <button id="btn-html-sanitize-only" type="button" class="btn">Sanitize HTML Only</button>
+          <button id="btn-html2md-sample" type="button" class="btn">Load Sample HTML</button>
+          <button id="btn-html2md-copy" type="button" class="btn">Copy Markdown</button>
+          <button id="btn-html2md-download" type="button" class="btn">Download .md</button>
+        </div>
+
+        <div id="html2md-status" class="status-box" role="status">Paste HTML to sanitize or convert to Markdown.</div>
+        <div id="html2md-stats" class="stats-strip"></div>
+
+        <div class="split-grid">
+          <div class="field">
+            <label for="raw-html-input">Raw HTML Input</label>
+            <textarea id="raw-html-input" class="mono" spellcheck="false" placeholder="<h1>Title</h1><p>Paste HTML...</p>"></textarea>
+          </div>
+          <div class="field">
+            <label for="md-output">Markdown Output</label>
+            <textarea id="md-output" class="mono" spellcheck="false" readonly></textarea>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="sanitized-html-output">Sanitized HTML (XSS Stripped)</label>
+          <textarea id="sanitized-html-output" class="mono compact" spellcheck="false" readonly></textarea>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-section">
+      <h2>Why Markdown-to-HTML Pipelines Need XSS Sanitization</h2>
+      <p>
+        Standard Markdown allows inline raw HTML and arbitrary link schemes. Without a strict allowlist sanitizer,
+        untrusted Markdown containing <code>[click](javascript:alert(1))</code>, <code>&lt;script&gt;</code> blocks,
+        or inline event attributes like <code>onerror="..."</code> can introduce Cross-Site Scripting (XSS)
+        vulnerabilities when rendered into a web application.
+      </p>
+
+      <h3>Security Rules Enforced Locally</h3>
+      <ul>
+        <li><strong>Dangerous tag removal:</strong> Strips <code>&lt;script&gt;</code>, <code>&lt;style&gt;</code>, <code>&lt;iframe&gt;</code>, <code>&lt;object&gt;</code>, <code>&lt;embed&gt;</code>, <code>&lt;svg&gt;</code>, and <code>&lt;form&gt;</code> elements along with their payloads.</li>
+        <li><strong>Attribute allowlist:</strong> Drops all <code>on*</code> event handlers and inline <code>style</code> attributes while keeping safe attributes such as <code>href</code>, <code>src</code>, <code>alt</code>, <code>title</code>, and <code>language-*</code> code classes.</li>
+        <li><strong>URL scheme filtering:</strong> Decodes HTML entities and strips control characters before verifying URLs, blocking <code>javascript:</code>, <code>vbscript:</code>, and <code>data:</code> links.</li>
+      </ul>
+
+      <h3>Frequently Asked Questions</h3>
+      <div class="faq-list">
+        <details>
+          <summary>How is reading time calculated?</summary>
+          <p>Reading time divides total word count by 200 words per minute (WPM), displaying <code>&lt; 1 min read</code> for short notes and rounding up to whole minutes for longer articles.</p>
+        </details>
+        <details>
+          <summary>Does HTML-to-Markdown conversion support tables and code blocks?</summary>
+          <p>Yes. Standard <code>&lt;table&gt;</code> elements convert to GitHub-Flavored Markdown tables, and <code>&lt;pre&gt;&lt;code class="language-..."&gt;</code> blocks convert to fenced code blocks with language hints preserved.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- AdSense slot placeholder -->
+    <aside class="ad-slot ad-slot--placeholder" data-ad-slot="bottomBanner" aria-label="Advertisement">
+      <div class="ad-slot-label">Advertisement</div>
+      <div>Reserved bottom display unit</div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; 2026 OnionKimchi Labs. 100% Client-Side Web Utilities.</div>
+      <div class="footer-links">
+        <a href="../about.html">About</a>
+        <a href="../privacy.html">Privacy Policy</a>
+        <a href="../terms.html">Terms of Service</a>
+        <a href="../contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="../src/pages/markdownHtmlPage.js"></script>
+</body>
+</html>

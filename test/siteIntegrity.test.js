@@ -18,7 +18,11 @@ const EXPECTED_HTML_PAGES = [
   'tools/jwt-crypto.html',
   'tools/cron-explainer.html',
   'tools/image-optimizer.html',
-  'tools/regex-uuid.html'
+  'tools/regex-uuid.html',
+  'tools/text-diff.html',
+  'tools/sql-formatter.html',
+  'tools/timestamp-converter.html',
+  'tools/markdown-html.html'
 ];
 
 function isExternalUrl(ref) {
@@ -30,7 +34,7 @@ test('all expected HTML pages and compliance files exist', () => {
     const abs = path.join(ROOT_DIR, rel);
     assert.ok(fs.existsSync(abs), `Missing required file: ${rel}`);
   }
-  assert.equal(TOOLS_CATALOG.length, 6);
+  assert.equal(TOOLS_CATALOG.length, 10);
 });
 
 test('every local href, src, and inline module import in every HTML page resolves to an existing file', () => {
@@ -127,7 +131,11 @@ test('every getElementById reference in src/pages/*.js exists in its correspondi
     ['tools/jwt-crypto.html', 'src/pages/jwtCryptoPage.js'],
     ['tools/cron-explainer.html', 'src/pages/cronExplainerPage.js'],
     ['tools/image-optimizer.html', 'src/pages/imageOptimizerPage.js'],
-    ['tools/regex-uuid.html', 'src/pages/regexUuidPage.js']
+    ['tools/regex-uuid.html', 'src/pages/regexUuidPage.js'],
+    ['tools/text-diff.html', 'src/pages/textDiffPage.js'],
+    ['tools/sql-formatter.html', 'src/pages/sqlFormatterPage.js'],
+    ['tools/timestamp-converter.html', 'src/pages/timestampConverterPage.js'],
+    ['tools/markdown-html.html', 'src/pages/markdownHtmlPage.js']
   ];
 
   const idRegex = /document\.getElementById\(\s*['"]([^'"]+)['"]\s*\)/g;

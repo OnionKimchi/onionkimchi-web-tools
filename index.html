@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>OnionKimchi Labs — Zero-Server Client-Side Web Tools Hub</title>
-  <meta name="description" content="Free, fast, 100% browser-based developer and office utilities by OnionKimchi Labs. Convert CSV/JSON, format & diff JSON, decode JWTs, explain cron jobs, compress images, and test regex without ever uploading your files." />
+  <meta name="description" content="Free, fast, 100% browser-based developer and office utilities by OnionKimchi Labs. Convert CSV/JSON, format & diff JSON or text, lint SQL, decode JWTs, convert Unix timestamps, explain cron jobs, render safe Markdown/HTML, compress images, and test regex without uploading your files." />
   <link rel="canonical" href="https://tools.onionkimchilabs.com/" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="stylesheet" href="assets/styles.css" />
@@ -24,6 +24,10 @@
         <a href="tools/cron-explainer.html">Cron</a>
         <a href="tools/image-optimizer.html">Images</a>
         <a href="tools/regex-uuid.html">Regex &amp; UUID</a>
+        <a href="tools/text-diff.html">Text Diff</a>
+        <a href="tools/sql-formatter.html">SQL Linter</a>
+        <a href="tools/timestamp-converter.html">Timestamp</a>
+        <a href="tools/markdown-html.html">MD ↔ HTML</a>
       </nav>
       <div class="header-actions">
         <button type="button" class="btn btn--sm" data-theme-toggle>☾ Dark</button>
@@ -34,7 +38,7 @@
   <main class="container">
     <section class="hero">
       <h1>Local Web Tools</h1>
-      <p>Browser-only utilities for CSV, JSON, JWT, cron, images, and regex. All processing runs locally.</p>
+      <p>10 browser-only utilities for CSV, JSON, SQL, text diff, timestamps, JWT, cron, Markdown/HTML, images, and regex. All processing runs locally.</p>
     </section>
 
     <!-- AdSense slot placeholder -->
@@ -50,7 +54,7 @@
           id="hub-search"
           class="search-input"
           type="search"
-          placeholder="Search tools (e.g., csv, excel, jwt, sha-256, cron, webp, uuid)..."
+          placeholder="Search tools (e.g., csv, json, sql, diff, timestamp, markdown, jwt, cron, webp, uuid)..."
           aria-label="Search tools"
         />
         <div id="hub-categories" class="category-tabs" role="group" aria-label="Filter by category"></div>
@@ -111,6 +115,42 @@
           <p>Test JavaScript regular expressions with match groups and flag explanations, plus generate bulk UUID v4s and high-entropy passwords.</p>
           <span class="tool-card-cta">Open Tool &rarr;</span>
         </a>
+        <a class="tool-card" href="tools/text-diff.html">
+          <div class="tool-card-top">
+            <span class="tool-category">Developer Utilities</span>
+            <span class="badge">LCS Engine</span>
+          </div>
+          <h2>Text &amp; Code Diff Checker</h2>
+          <p>Compare text and code line by line with an LCS diff engine, ignore whitespace or case, view side-by-side or inline, and export unified diffs.</p>
+          <span class="tool-card-cta">Open Tool &rarr;</span>
+        </a>
+        <a class="tool-card" href="tools/sql-formatter.html">
+          <div class="tool-card-top">
+            <span class="tool-category">Data &amp; Spreadsheets</span>
+            <span class="badge">Safety Linter</span>
+          </div>
+          <h2>SQL Formatter &amp; Safety Linter</h2>
+          <p>Format SQL queries with clean clause indentation and keyword casing, plus run an offline safety linter for missing WHERE clauses, DROP/TRUNCATE, SELECT *, and SQL injection patterns.</p>
+          <span class="tool-card-cta">Open Tool &rarr;</span>
+        </a>
+        <a class="tool-card" href="tools/timestamp-converter.html">
+          <div class="tool-card-top">
+            <span class="tool-category">DevOps &amp; Scheduling</span>
+            <span class="badge">IANA Timezones</span>
+          </div>
+          <h2>Unix Timestamp &amp; Timezone Converter</h2>
+          <p>Auto-detect Unix seconds, milliseconds, and ISO 8601 strings, convert across major global IANA timezones with relative deltas, and build epoch values from calendar inputs.</p>
+          <span class="tool-card-cta">Open Tool &rarr;</span>
+        </a>
+        <a class="tool-card" href="tools/markdown-html.html">
+          <div class="tool-card-top">
+            <span class="tool-category">Content &amp; Docs</span>
+            <span class="badge">XSS Safe</span>
+          </div>
+          <h2>Markdown ↔ HTML Converter &amp; Sanitizer</h2>
+          <p>Render Markdown to safe HTML with tables, fenced code blocks, and javascript: URL blocking, convert HTML back to Markdown, strip XSS tags, and inspect reading-time stats.</p>
+          <span class="tool-card-cta">Open Tool &rarr;</span>
+        </a>
       </div>
 
       <div id="hub-empty" class="status-box" hidden>
@@ -145,7 +185,7 @@
         </details>
         <details>
           <summary>Why are there ad spaces on a privacy-focused site?</summary>
-          <p>Non-intrusive contextual display ads keep all six utilities completely free with no paywalls, rate limits, or sign-up gates. Advertising scripts never have access to the files or text you enter inside tool workspaces. Read our <a href="privacy.html">Privacy Policy</a> for full details.</p>
+          <p>Non-intrusive contextual display ads keep all ten utilities completely free with no paywalls, rate limits, or sign-up gates. Advertising scripts never have access to the files or text you enter inside tool workspaces. Read our <a href="privacy.html">Privacy Policy</a> for full details.</p>
         </details>
       </div>
     </section>

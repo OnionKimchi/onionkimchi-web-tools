@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unix Timestamp &amp; IANA Timezone Converter — OnionKimchi Labs</title>
+  <meta name="description" content="Auto-detect Unix seconds, milliseconds, and ISO 8601 timestamps, convert across UTC, Asia/Seoul, America/New_York, Europe/London, Asia/Tokyo, and Australia/Sydney, and build epoch timestamps from date/time inputs." />
+  <link rel="canonical" href="https://tools.onionkimchilabs.com/tools/timestamp-converter.html" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="stylesheet" href="../assets/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/favicon.svg" alt="OnionKimchi Labs logo" />
+        <span>OnionKimchi Labs</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../index.html">All Tools</a>
+        <a href="csv-json.html">CSV ↔ JSON</a>
+        <a href="json-workbench.html">JSON Diff</a>
+        <a href="jwt-crypto.html">JWT &amp; Hash</a>
+        <a href="cron-explainer.html">Cron</a>
+        <a href="image-optimizer.html">Images</a>
+        <a href="regex-uuid.html">Regex &amp; UUID</a>
+        <a href="text-diff.html">Text Diff</a>
+        <a href="sql-formatter.html">SQL Linter</a>
+        <a href="timestamp-converter.html" aria-current="page">Timestamp</a>
+        <a href="markdown-html.html">MD ↔ HTML</a>
+      </nav>
+      <div class="header-actions">
+        <span class="privacy-pill">100% Client-Side</span>
+        <button type="button" class="btn btn--sm" data-theme-toggle>☾ Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-eyebrow">
+        <span class="privacy-pill">Runs 100% locally in your browser</span>
+        <span class="badge">Auto-Detect + IANA Zones</span>
+      </div>
+      <h1>Unix Timestamp &amp; Timezone Converter</h1>
+      <p>
+        Paste a Unix epoch in seconds or milliseconds, or an ISO 8601 string, to inspect exact local times across
+        major global IANA timezones, check relative deltas, or construct a Unix epoch from calendar inputs.
+      </p>
+    </section>
+
+    <!-- AdSense slot placeholder -->
+    <aside class="ad-slot ad-slot--placeholder" data-ad-slot="topBanner" aria-label="Advertisement">
+      <div class="ad-slot-label">Advertisement</div>
+      <div>Reserved responsive banner slot</div>
+    </aside>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Parse &amp; Convert Timestamp</h2>
+        <div class="controls-row" style="margin-bottom: 0;">
+          <button id="btn-ts-now" type="button" class="btn btn--sm">Now (sec)</button>
+          <button id="btn-ts-now-ms" type="button" class="btn btn--sm">Now (ms)</button>
+          <button type="button" class="btn btn--sm" data-ts-preset="0">Unix 0</button>
+          <button type="button" class="btn btn--sm" data-ts-preset="2147483647">Y2038 Limit</button>
+          <button type="button" class="btn btn--sm" data-ts-preset="2026-07-15T09:30:00Z">Sample ISO</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="ts-input">Unix Timestamp (seconds / ms / µs / ns) or ISO 8601 String</label>
+        <input id="ts-input" class="mono" type="text" placeholder="1700000000, 1700000000000, or 2026-07-15T09:30:00Z" />
+      </div>
+
+      <div class="controls-row">
+        <button id="btn-ts-convert" type="button" class="btn btn--primary">Convert</button>
+        <button id="btn-ts-copy-sec" type="button" class="btn">Copy Seconds</button>
+        <button id="btn-ts-copy-ms" type="button" class="btn">Copy Milliseconds</button>
+        <button id="btn-ts-copy-iso" type="button" class="btn">Copy UTC ISO</button>
+      </div>
+
+      <div id="ts-status" class="status-box" role="status">Enter a timestamp to convert.</div>
+      <div id="ts-stats" class="stats-strip"></div>
+
+      <h3>Major IANA Timezones</h3>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>IANA Timezone</th>
+            <th>Offset</th>
+            <th>Local Date &amp; Time</th>
+            <th>ISO 8601 Local</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="ts-tz-body"></tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Build Epoch from Date &amp; Time</h2>
+      </div>
+
+      <div class="split-grid">
+        <div class="field">
+          <label for="build-date">Date (YYYY-MM-DD)</label>
+          <input id="build-date" class="mono" type="date" />
+        </div>
+        <div class="field">
+          <label for="build-time">Time (HH:MM:SS)</label>
+          <input id="build-time" class="mono" type="time" step="1" />
+        </div>
+      </div>
+
+      <div class="split-grid">
+        <div class="field">
+          <label for="build-ms">Milliseconds (0–999)</label>
+          <input id="build-ms" class="mono" type="number" min="0" max="999" value="0" />
+        </div>
+        <div class="field">
+          <label for="build-tz">Source Timezone (IANA)</label>
+          <select id="build-tz"></select>
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <button id="btn-build-epoch" type="button" class="btn btn--primary">Build Epoch</button>
+        <button id="btn-build-inspect" type="button" class="btn">Inspect in Converter Above</button>
+      </div>
+
+      <div id="build-status" class="status-box" role="status">Select date, time, and timezone.</div>
+
+      <div class="split-grid">
+        <div class="field">
+          <label for="build-result-sec">Unix Seconds</label>
+          <input id="build-result-sec" class="mono" type="text" readonly />
+        </div>
+        <div class="field">
+          <label for="build-result-ms">Unix Milliseconds</label>
+          <input id="build-result-ms" class="mono" type="text" readonly />
+        </div>
+      </div>
+      <div class="field">
+        <label for="build-result-iso">UTC ISO 8601</label>
+        <input id="build-result-iso" class="mono" type="text" readonly />
+      </div>
+    </section>
+
+    <section class="guide-section">
+      <h2>Unix Epoch Precision &amp; Timezone Conversion Notes</h2>
+      <p>
+        Unix time counts elapsed non-leap seconds since <code>1970-01-01T00:00:00Z</code>. APIs and log systems mix
+        10-digit seconds (POSIX, JWT <code>exp</code>/<code>iat</code>), 13-digit milliseconds (JavaScript
+        <code>Date.now()</code>, JVM), and 16-digit microseconds (PostgreSQL, telemetry traces).
+      </p>
+
+      <h3>Avoiding DST Surprises</h3>
+      <ul>
+        <li><strong>Always store UTC:</strong> Persist timestamps as UTC ISO 8601 or integer epoch values and convert to regional IANA zones only at presentation time.</li>
+        <li><strong>IANA over fixed offsets:</strong> Prefer <code>America/New_York</code> over <code>EST</code>/<code>EDT</code> so Daylight Saving Time transitions resolve automatically.</li>
+        <li><strong>Year 2038 boundary:</strong> Signed 32-bit Unix seconds overflow at <code>2147483647</code> (<code>2038-01-19T03:14:07Z</code>); modern 64-bit systems and JavaScript <code>Date</code> handle timestamps far beyond 2038.</li>
+      </ul>
+
+      <h3>Frequently Asked Questions</h3>
+      <div class="faq-list">
+        <details>
+          <summary>How does auto-detection distinguish seconds from milliseconds?</summary>
+          <p>Numeric inputs with absolute value below <code>1e11</code> are interpreted as Unix seconds, <code>1e11</code> to <code>1e14</code> as milliseconds, <code>1e14</code> to <code>1e17</code> as microseconds, and larger values as nanoseconds.</p>
+        </details>
+        <details>
+          <summary>How are timezone offsets computed without a backend?</summary>
+          <p>All conversions use your browser's native <code>Intl.DateTimeFormat</code> engine backed by the IANA tzdb, keeping calculations accurate and completely offline.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- AdSense slot placeholder -->
+    <aside class="ad-slot ad-slot--placeholder" data-ad-slot="bottomBanner" aria-label="Advertisement">
+      <div class="ad-slot-label">Advertisement</div>
+      <div>Reserved bottom display unit</div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; 2026 OnionKimchi Labs. 100% Client-Side Web Utilities.</div>
+      <div class="footer-links">
+        <a href="../about.html">About</a>
+        <a href="../privacy.html">Privacy Policy</a>
+        <a href="../terms.html">Terms of Service</a>
+        <a href="../contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="../src/pages/timestampConverterPage.js"></script>
+</body>
+</html>

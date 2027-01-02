@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SQL Formatter &amp; Offline Safety Linter — OnionKimchi Labs</title>
+  <meta name="description" content="Format SQL queries with clean clause indentation and keyword casing, and run an offline safety linter to catch DELETE/UPDATE without WHERE, DROP, TRUNCATE, SELECT *, and SQL injection patterns." />
+  <link rel="canonical" href="https://tools.onionkimchilabs.com/tools/sql-formatter.html" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="stylesheet" href="../assets/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <img src="../assets/favicon.svg" alt="OnionKimchi Labs logo" />
+        <span>OnionKimchi Labs</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../index.html">All Tools</a>
+        <a href="csv-json.html">CSV ↔ JSON</a>
+        <a href="json-workbench.html">JSON Diff</a>
+        <a href="jwt-crypto.html">JWT &amp; Hash</a>
+        <a href="cron-explainer.html">Cron</a>
+        <a href="image-optimizer.html">Images</a>
+        <a href="regex-uuid.html">Regex &amp; UUID</a>
+        <a href="text-diff.html">Text Diff</a>
+        <a href="sql-formatter.html" aria-current="page">SQL Linter</a>
+        <a href="timestamp-converter.html">Timestamp</a>
+        <a href="markdown-html.html">MD ↔ HTML</a>
+      </nav>
+      <div class="header-actions">
+        <span class="privacy-pill">100% Client-Side</span>
+        <button type="button" class="btn btn--sm" data-theme-toggle>☾ Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-eyebrow">
+        <span class="privacy-pill">Runs 100% locally in your browser</span>
+        <span class="badge">Formatter + Safety Linter</span>
+      </div>
+      <h1>SQL Formatter &amp; Offline Safety Linter</h1>
+      <p>
+        Standardize SQL formatting with deterministic clause indentation and keyword casing while scanning statements
+        locally for missing <code>WHERE</code> guards, destructive DDL, <code>SELECT *</code>, and unparameterized concatenation.
+      </p>
+    </section>
+
+    <!-- AdSense slot placeholder -->
+    <aside class="ad-slot ad-slot--placeholder" data-ad-slot="topBanner" aria-label="Advertisement">
+      <div class="ad-slot-label">Advertisement</div>
+      <div>Reserved responsive banner slot</div>
+    </aside>
+
+    <section class="panel">
+      <div class="controls-row">
+        <div>
+          <label for="sql-keyword-case">Keyword Case</label>
+          <select id="sql-keyword-case">
+            <option value="upper">UPPERCASE (SELECT)</option>
+            <option value="lower">lowercase (select)</option>
+            <option value="preserve">Preserve Original</option>
+          </select>
+        </div>
+        <div>
+          <label for="sql-indent">Indentation</label>
+          <select id="sql-indent">
+            <option value="2">2 Spaces</option>
+            <option value="4">4 Spaces</option>
+            <option value="tab">Tab (\t)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <button id="btn-sql-format" type="button" class="btn btn--primary">Format &amp; Lint</button>
+        <button id="btn-sql-minify" type="button" class="btn">Minify</button>
+        <button id="btn-sql-sample-safe" type="button" class="btn">Load Safe Sample</button>
+        <button id="btn-sql-sample-risky" type="button" class="btn">Load Risky Sample</button>
+        <button id="btn-sql-copy" type="button" class="btn">Copy Output</button>
+        <button id="btn-sql-download" type="button" class="btn">Download .sql</button>
+      </div>
+
+      <div id="sql-status" class="status-box" role="status">Ready.</div>
+      <div id="sql-stats" class="stats-strip"></div>
+
+      <div class="split-grid">
+        <div class="field">
+          <label for="sql-input">Raw SQL Input</label>
+          <textarea id="sql-input" class="mono" spellcheck="false" placeholder="Paste SQL statements..."></textarea>
+        </div>
+        <div class="field">
+          <label for="sql-output">Formatted SQL Output</label>
+          <textarea id="sql-output" class="mono" spellcheck="false" readonly></textarea>
+        </div>
+      </div>
+
+      <h3>Offline Safety Linter Findings</h3>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Rule</th>
+            <th>Severity</th>
+            <th>Statement</th>
+            <th>Finding &amp; Recommendation</th>
+          </tr>
+        </thead>
+        <tbody id="sql-lint-body"></tbody>
+      </table>
+    </section>
+
+    <section class="guide-section">
+      <h2>Production SQL Safety Checks Before You Hit Execute</h2>
+      <p>
+        A single mistyped migration or ad-hoc console command can wipe a production table in milliseconds. Running an
+        offline static check catches high-impact mistakes before your query ever reaches a live database connection.
+      </p>
+
+      <h3>What the Offline Linter Flags</h3>
+      <ul>
+        <li><strong><code>DELETE_WITHOUT_WHERE</code> &amp; <code>UPDATE_WITHOUT_WHERE</code>:</strong> Detects top-level mutations missing a <code>WHERE</code> clause (ignoring <code>WHERE</code> inside string literals or comments).</li>
+        <li><strong><code>DROP_DESTRUCTIVE</code> &amp; <code>TRUNCATE_TABLE</code>:</strong> Highlights schema-destroying <code>DROP TABLE</code>, <code>DROP DATABASE</code>, and non-transactional <code>TRUNCATE</code> operations.</li>
+        <li><strong><code>SELECT_STAR</code>:</strong> Flags wildcard column selection while allowing aggregates like <code>COUNT(*)</code>.</li>
+        <li><strong><code>UNPARAMETERIZED_CONCAT</code>:</strong> Spots string concatenation (<code>'...' + var</code>, <code>'...' || var</code>) and template interpolation (<code>${...}</code>, <code>%s</code>) that signal SQL injection risk.</li>
+      </ul>
+
+      <h3>Frequently Asked Questions</h3>
+      <div class="faq-list">
+        <details>
+          <summary>Does this tool connect to my database or execute SQL?</summary>
+          <p>No. Both the tokenizer/formatter and the safety linter operate purely on text inside your browser. No queries are executed or transmitted over the network.</p>
+        </details>
+        <details>
+          <summary>Will keyword casing modify values inside single-quoted string literals?</summary>
+          <p>No. The lexer isolates single-quoted string literals, quoted identifiers, and line/block comments so their contents remain untouched.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- AdSense slot placeholder -->
+    <aside class="ad-slot ad-slot--placeholder" data-ad-slot="bottomBanner" aria-label="Advertisement">
+      <div class="ad-slot-label">Advertisement</div>
+      <div>Reserved bottom display unit</div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; 2026 OnionKimchi Labs. 100% Client-Side Web Utilities.</div>
+      <div class="footer-links">
+        <a href="../about.html">About</a>
+        <a href="../privacy.html">Privacy Policy</a>
+        <a href="../terms.html">Terms of Service</a>
+        <a href="../contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="../src/pages/sqlFormatterPage.js"></script>
+</body>
+</html>
